@@ -80,7 +80,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-all duration-200",
                 tagFilter === tag
-                  ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20"
+                  ? "bg-primary text-primary-foreground shadow-xs shadow-primary/20"
                   : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               )}
             >
@@ -111,7 +111,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
                 ref={(el) => { itemRefs.current[term.term] = el; }}
                 className={cn(
                   "rounded-xl border border-border overflow-hidden transition-all duration-200",
-                  isOpen && "border-violet-200 dark:border-violet-800 shadow-sm shadow-violet-100 dark:shadow-violet-950/50"
+                  isOpen && "border-violet-200 dark:border-violet-800 shadow-xs shadow-violet-100 dark:shadow-violet-950/50"
                 )}
               >
                 <button

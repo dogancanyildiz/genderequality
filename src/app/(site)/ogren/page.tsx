@@ -32,7 +32,7 @@ export default function OgrenPage() {
       </div>
 
       {/* Flashcard alanı */}
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
         <FlashcardView flashcards={flashcards} />
       </div>
     </div>

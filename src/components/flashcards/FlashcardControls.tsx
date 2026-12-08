@@ -35,7 +35,7 @@ export function FlashcardControls({
         <div className="flex flex-col items-center gap-1.5 flex-1">
           <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-violet-500 to-purple-500 transition-all duration-300"
+              className="h-full rounded-full bg-linear-to-r from-violet-500 to-purple-500 transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>

@@ -26,7 +26,7 @@ export function FlashcardCard({
       aria-label={isFlipped ? "Kartı çevir, soruyu göster" : "Kartı çevir, cevabı göster"}
       className={cn(
         "flip-container block w-full h-[280px] sm:h-[260px] cursor-pointer rounded-2xl text-left",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
     >
@@ -36,7 +36,7 @@ export function FlashcardCard({
           aria-hidden={isFlipped}
           className="flip-front block rounded-2xl overflow-hidden border border-violet-100 dark:border-violet-900 shadow-lg shadow-violet-100/50 dark:shadow-violet-950/50"
         >
-          <span className="h-full bg-gradient-to-br from-violet-500 to-purple-600 dark:from-violet-600 dark:to-purple-800 flex flex-col items-center justify-center p-6 sm:p-8 gap-4">
+          <span className="h-full bg-linear-to-br from-violet-500 to-purple-600 dark:from-violet-600 dark:to-purple-800 flex flex-col items-center justify-center p-6 sm:p-8 gap-4">
             <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white/80 uppercase tracking-wider">
               Soru
             </span>
@@ -55,7 +55,7 @@ export function FlashcardCard({
           aria-hidden={!isFlipped}
           className="flip-back block rounded-2xl overflow-hidden border border-emerald-100 dark:border-emerald-900 shadow-lg shadow-emerald-100/50 dark:shadow-emerald-950/50"
         >
-          <span className="h-full bg-gradient-to-br from-emerald-600 to-teal-700 dark:from-emerald-600 dark:to-teal-800 flex flex-col items-center justify-center p-6 sm:p-8 gap-4 overflow-y-auto">
+          <span className="h-full bg-linear-to-br from-emerald-600 to-teal-700 dark:from-emerald-600 dark:to-teal-800 flex flex-col items-center justify-center p-6 sm:p-8 gap-4 overflow-y-auto">
             <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white/80 uppercase tracking-wider">
               Cevap
             </span>

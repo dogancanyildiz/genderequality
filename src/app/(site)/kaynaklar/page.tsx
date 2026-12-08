@@ -118,10 +118,10 @@ export default function KaynaklarPage() {
       </div>
 
       {/* Kaynaklar */}
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-8">
-        <Section icon={Globe} title="Uluslararası Kurumlar" color="bg-gradient-to-br from-blue-500 to-cyan-500" items={ULUSLARARASI} />
-        <Section icon={MapPin} title="Türkiye" color="bg-gradient-to-br from-red-500 to-orange-500" items={TURKIYE} />
-        <Section icon={FileText} title="Raporlar ve Rehberler" color="bg-gradient-to-br from-violet-500 to-purple-500" items={RAPORLAR} />
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-8">
+        <Section icon={Globe} title="Uluslararası Kurumlar" color="bg-linear-to-br from-blue-500 to-cyan-500" items={ULUSLARARASI} />
+        <Section icon={MapPin} title="Türkiye" color="bg-linear-to-br from-red-500 to-orange-500" items={TURKIYE} />
+        <Section icon={FileText} title="Raporlar ve Rehberler" color="bg-linear-to-br from-violet-500 to-purple-500" items={RAPORLAR} />
       </div>
     </div>
   );

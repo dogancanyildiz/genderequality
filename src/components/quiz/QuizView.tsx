@@ -107,7 +107,7 @@ export function QuizView({ quizSet, onBackToMenu }: QuizViewProps) {
           className="h-2 w-full rounded-full bg-muted overflow-hidden"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-purple-500 transition-all duration-500"
+            className="h-full rounded-full bg-linear-to-r from-violet-500 to-purple-500 transition-all duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>

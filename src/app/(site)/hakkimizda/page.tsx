@@ -15,7 +15,7 @@ function InfoCard({ icon: Icon, title, color, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 space-y-3 transition-shadow hover:shadow-sm">
+    <div className="rounded-2xl border border-border bg-card p-5 space-y-3 transition-shadow hover:shadow-xs">
       <div className="flex items-center gap-2.5">
         <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${color}`}>
           <Icon className="h-4 w-4 text-white" />
@@ -46,7 +46,7 @@ export default function HakkimizdaPage() {
 
       {/* Kartlar */}
       <div className="space-y-4">
-        <InfoCard icon={Target} title="Projenin Amacı" color="bg-gradient-to-br from-violet-500 to-purple-500">
+        <InfoCard icon={Target} title="Projenin Amacı" color="bg-linear-to-br from-violet-500 to-purple-500">
           <p>
             Toplumsal cinsiyet eşitliği ile ilgili temel kavramları (toplumsal cinsiyet, eşitlik, ayrımcılık, cam tavan vb.) tanıtmak; bu kavramları kartlar, quiz ve senaryolarla pekiştirmenize yardımcı olmak.
           </p>
@@ -55,13 +55,13 @@ export default function HakkimizdaPage() {
           </p>
         </InfoCard>
 
-        <InfoCard icon={Users} title="Hedef Kitle" color="bg-gradient-to-br from-blue-500 to-cyan-500">
+        <InfoCard icon={Users} title="Hedef Kitle" color="bg-linear-to-br from-blue-500 to-cyan-500">
           <p>
             Öğrenciler, eğitimciler ve konuya ilgi duyan herkes. Platform, kavramları kendi hızınızda öğrenmeniz ve bilginizi test etmeniz için tasarlandı.
           </p>
         </InfoCard>
 
-        <InfoCard icon={FileCheck} title="İçerik İlkesi" color="bg-gradient-to-br from-emerald-500 to-teal-500">
+        <InfoCard icon={FileCheck} title="İçerik İlkesi" color="bg-linear-to-br from-emerald-500 to-teal-500">
           <p>
             Metinler eğitim odaklı, nötr ve kültürel olarak duyarlı tutulur. Siyasi savunuculuk yapılmaz; odak tanımlar, eşitlik kavramları ve saygılı rehberliktir.
           </p>
@@ -73,7 +73,7 @@ export default function HakkimizdaPage() {
           </ul>
         </InfoCard>
 
-        <InfoCard icon={Mail} title="İletişim ve Katkı" color="bg-gradient-to-br from-amber-500 to-orange-500">
+        <InfoCard icon={Mail} title="İletişim ve Katkı" color="bg-linear-to-br from-amber-500 to-orange-500">
           <p>
             Proje açık kaynaklıdır. Hata bildirmek, içerik önermek veya katkı
             sağlamak için{" "}

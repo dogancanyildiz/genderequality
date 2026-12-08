@@ -33,7 +33,7 @@ export function QuizBrowser({ sets }: { sets: QuizSet[] }) {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+      <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
         {selectedSet ? (
           <div className="p-6 space-y-5">
             <Button

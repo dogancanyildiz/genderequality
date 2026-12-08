@@ -35,7 +35,7 @@ export function ScenarioBrowser({ scenarios }: { scenarios: Scenario[] }) {
         )}
       </div>
 
-      <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+      <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
         {selected ? (
           <div className="p-6 space-y-5">
             <Button

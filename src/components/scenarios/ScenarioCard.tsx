@@ -73,7 +73,7 @@ export function ScenarioCard({ scenario, onDecide, onBack }: ScenarioCardProps) 
       <h2 className="sr-only">{scenario.title}</h2>
 
       {/* Durum */}
-      <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-5">
+      <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-linear-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-5">
         <p className="text-sm font-medium text-violet-600 dark:text-violet-400 mb-2 uppercase tracking-wider">Senaryo</p>
         <p className="text-sm leading-relaxed text-foreground">{scenario.situation}</p>
       </div>

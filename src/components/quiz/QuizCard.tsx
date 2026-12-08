@@ -31,7 +31,7 @@ export function QuizCard({ question, options, selected, onAnswer }: QuizCardProp
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-6">
+      <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-linear-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-6">
         <p className="text-sm font-medium text-violet-700 dark:text-violet-400 mb-2 uppercase tracking-wider">
           {isTrueFalse ? "Doğru mu, yanlış mı?" : "Soru"}
         </p>

@@ -54,7 +54,7 @@ export function QuizSetList({ sets, onSelect }: QuizSetListProps) {
           >
             {/* İkon */}
             <div className={cn(
-              "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm",
+              "flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br text-white shadow-xs",
               gradient
             )}>
               <Icon className="h-5 w-5" />

@@ -31,7 +31,7 @@ export default function KavramlarPage() {
       </div>
 
       {/* Sözlük */}
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs">
         <GlossaryView terms={terms} />
       </div>
     </div>
