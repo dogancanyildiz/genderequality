@@ -17,7 +17,7 @@ Toplumsal cinsiyet eşitliği kavramlarını flashcard, quiz ve senaryo tabanlı
 
 | Katman | Teknoloji |
 |---|---|
-| Framework | Next.js 15 (App Router) |
+| Framework | Next.js 16 (App Router, statik export) |
 | Dil | TypeScript 5 |
 | UI | React 19 + shadcn/ui + Radix UI |
 | Stil | Tailwind CSS 3.4 |

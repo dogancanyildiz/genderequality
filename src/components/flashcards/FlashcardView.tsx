@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { FlashcardCard } from "./FlashcardCard";
 import { FlashcardControls } from "./FlashcardControls";
 import { useProgressStore } from "@/store/useProgressStore";
+import { useSearchParam } from "@/lib/hooks";
 import type { Flashcard } from "@/lib/schemas";
 
 interface FlashcardViewProps {
@@ -15,7 +16,13 @@ interface FlashcardViewProps {
 export function FlashcardView({ flashcards }: FlashcardViewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [category, setCategory] = useState<string>("all");
+  // /ogren?kategori=... ile gelen ön seçim (konu sayfalarından); kullanıcı
+  // bir kategori seçtiğinde onun seçimi geçerli olur.
+  const preselected = useSearchParam("kategori");
+  const [chosenCategory, setCategory] = useState<string | null>(null);
+  const category =
+    chosenCategory ??
+    (preselected && flashcards.some((f) => f.category === preselected) ? preselected : "all");
   const markFlashcardSeen = useProgressStore((s) => s.markFlashcardSeen);
   const seenIds = useProgressStore((s) => s.seenFlashcardIds);
 
@@ -28,14 +35,6 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
     if (category === "all") return flashcards;
     return flashcards.filter((f) => f.category === category);
   }, [flashcards, category]);
-
-  // /ogren?kategori=... ile gelen kategori ön seçimi (konu sayfalarından)
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("kategori");
-    if (wanted && flashcards.some((f) => f.category === wanted)) {
-      setCategory(wanted);
-    }
-  }, [flashcards]);
 
   const selectCategory = (cat: string) => {
     setCategory(cat);

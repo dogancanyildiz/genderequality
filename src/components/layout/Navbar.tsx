@@ -21,8 +21,12 @@ const linkClass = (active: boolean) =>
 export function Navbar({ content }: { content: ContentIds }) {
   const pathname = usePathname();
   const isTopicActive = pathname.startsWith("/konular");
-  const [topicsOpen, setTopicsOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // Menüler, açıldıkları sayfanın yolunu tutar; sayfa değişince yol
+  // eşleşmediği için kendiliğinden kapanmış olurlar.
+  const [topicsOpenAt, setTopicsOpenAt] = useState<string | null>(null);
+  const [mobileOpenAt, setMobileOpenAt] = useState<string | null>(null);
+  const topicsOpen = topicsOpenAt === pathname;
+  const mobileOpen = mobileOpenAt === pathname;
   const dropdownRef = useRef<HTMLDivElement>(null);
   const topicsButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -30,16 +34,16 @@ export function Navbar({ content }: { content: ContentIds }) {
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setTopicsOpen(false);
+        setTopicsOpenAt(null);
       }
     }
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
-      setTopicsOpen((wasOpen) => {
-        if (wasOpen) topicsButtonRef.current?.focus();
-        return false;
-      });
-      setMobileOpen(false);
+      if (dropdownRef.current?.querySelector("#konular-menu")) {
+        topicsButtonRef.current?.focus();
+      }
+      setTopicsOpenAt(null);
+      setMobileOpenAt(null);
     }
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
@@ -48,12 +52,6 @@ export function Navbar({ content }: { content: ContentIds }) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
-
-  // Sayfa değişince menüleri kapat
-  useEffect(() => {
-    setTopicsOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -83,7 +81,7 @@ export function Navbar({ content }: { content: ContentIds }) {
             <button
               ref={topicsButtonRef}
               type="button"
-              onClick={() => setTopicsOpen((v) => !v)}
+              onClick={() => setTopicsOpenAt(topicsOpen ? null : pathname)}
               aria-expanded={topicsOpen}
               aria-controls="konular-menu"
               className={cn(linkClass(isTopicActive || topicsOpen), "flex items-center gap-1")}
@@ -133,7 +131,7 @@ export function Navbar({ content }: { content: ContentIds }) {
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() => setMobileOpenAt(mobileOpen ? null : pathname)}
             aria-expanded={mobileOpen}
             aria-controls="mobil-menu"
             aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}

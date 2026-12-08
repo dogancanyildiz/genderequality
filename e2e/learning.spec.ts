@@ -41,6 +41,17 @@ test.describe("flashcard", () => {
   });
 });
 
+test.describe("flashcard ön seçimi", () => {
+  test("?kategori= parametresi kategoriyi seçer, kullanıcı değiştirebilir", async ({ page }) => {
+    await page.goto("/ogren?kategori=" + encodeURIComponent("Türkiye tarihi"));
+    await expect(page.getByRole("button", { name: "Türkiye tarihi", pressed: true })).toBeVisible();
+    await expect(page.getByText("1 / 4", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Tümü" }).click();
+    await expect(page.getByText("1 / 30", { exact: true })).toBeVisible();
+  });
+});
+
 test.describe("quiz", () => {
   test("açıklamalı akış, cevap dökümü ve kalıcı en iyi skor", async ({ page }) => {
     await page.goto("/quiz");
@@ -72,6 +83,9 @@ test.describe("quiz", () => {
     await page.goto("/quiz?set=is-hayati");
     await expect(page.getByRole("heading", { level: 1, name: "İş hayatı" })).toBeVisible();
     await expect(page.getByText("Soru 1 / 4")).toBeVisible();
+
+    await page.getByRole("button", { name: "Listeye dön" }).click();
+    await expect(page.getByRole("button", { name: /Mit \/ Gerçek/ })).toBeVisible();
   });
 });
 

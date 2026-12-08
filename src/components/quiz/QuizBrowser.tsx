@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSearchParam } from "@/lib/hooks";
 import type { QuizSet } from "@/lib/schemas";
 import { QuizSetList } from "./QuizSetList";
 import { QuizView } from "./QuizView";
 
 export function QuizBrowser({ sets }: { sets: QuizSet[] }) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // /quiz?set=... ile gelen ön seçim (konu sayfalarından); kullanıcı bir
+  // seçim yaptığında (veya listeye döndüğünde) onun seçimi geçerli olur.
+  const preselectedId = useSearchParam("set");
+  const [choice, setSelectedId] = useState<string | null | undefined>(undefined);
+  const selectedId = choice === undefined ? preselectedId : choice;
   const selectedSet = sets.find((s) => s.id === selectedId) ?? null;
-
-  // /quiz?set=... ile gelen ön seçim (konu sayfalarından)
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("set");
-    if (wanted && sets.some((s) => s.id === wanted)) setSelectedId(wanted);
-  }, [sets]);
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-10 space-y-8">

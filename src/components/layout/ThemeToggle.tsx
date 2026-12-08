@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useIsClient } from "@/lib/hooks";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
   // Tema yalnızca istemcide bilinir; hydration uyuşmazlığını önlemek için bekle.
-  useEffect(() => setMounted(true), []);
+  const mounted = useIsClient();
 
   const isDark = mounted && resolvedTheme === "dark";
   const label = isDark ? "Açık temaya geç" : "Koyu temaya geç";
