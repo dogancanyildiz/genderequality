@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import {
   Card,
@@ -21,6 +23,10 @@ import {
   Home,
   Lightbulb,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl("/") },
+};
 
 export default function HomePage() {
   return (

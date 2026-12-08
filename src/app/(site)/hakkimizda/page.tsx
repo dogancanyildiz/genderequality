@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import { Info, Target, Users, FileCheck, Mail } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Hakkımızda",
+  description: "Platformun amacı, hedef kitlesi, içerik ilkeleri ve katkı yolları.",
+  alternates: { canonical: absoluteUrl("/hakkimizda") },
+};
 
 function InfoCard({ icon: Icon, title, color, children }: {
   icon: React.ElementType;

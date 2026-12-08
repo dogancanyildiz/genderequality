@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +16,12 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Çözüm Önerileri",
+  description: "Eğitim, farkındalık, çalışma koşulları ve politikalar: daha eşit bir toplum için bireysel ve kurumsal adımlar.",
+  alternates: { canonical: absoluteUrl("/konular/cozumler") },
+};
 
 const solutions = [
   {

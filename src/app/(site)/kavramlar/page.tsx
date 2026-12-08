@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import { loadGlossary } from "@/lib/content";
 import { GlossaryView } from "@/components/kavramlar/GlossaryView";
 import { BookOpen } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Kavramlar Sözlüğü",
+  description: "Cam tavan, bakım emeği, CEDAW ve daha fazlası: toplumsal cinsiyet eşitliği terimlerinin aranabilir sözlüğü.",
+  alternates: { canonical: absoluteUrl("/kavramlar") },
+};
 
 export default function KavramlarPage() {
   const terms = loadGlossary();

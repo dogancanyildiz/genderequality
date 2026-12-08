@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ArrowRight, Dna, Users, AlertCircle, Calendar } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Toplumsal Cinsiyet Nedir?",
+  description: "Biyolojik cinsiyet ile toplumsal cinsiyet arasındaki fark, kavramın neden ve ne zaman ortaya çıktığı.",
+  alternates: { canonical: absoluteUrl("/konular/toplumsal-cinsiyet") },
+};
 
 export default function ToplumselCinsiyetPage() {
   return (

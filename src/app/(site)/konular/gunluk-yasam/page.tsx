@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ArrowRight, GraduationCap, HeartHandshake, Home, MessageSquare } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Günlük Yaşam ve Toplumsal Kalıplar",
+  description: "Kadınlara ve erkeklere yönelik kalıp yargılar ve bunların günlük hayattaki yansımaları.",
+  alternates: { canonical: absoluteUrl("/konular/gunluk-yasam") },
+};
 
 const womenStereotypes = [
   "Duygusal ve hassas olmak",

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,6 +7,12 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { SourceList } from "@/components/topics/SourceList";
 import { ArrowLeft, ArrowRight, TrendingDown, BarChart2, ShieldAlert, HardHat, HeartCrack, Wallet } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "İş Hayatında Cinsiyet Eşitsizlikleri",
+  description: "Ücret farkı, cam tavan, mesleki riskler ve sağlayıcı rolü: kadınların ve erkeklerin iş hayatında karşılaştığı eşitsizlikler, rakamlarla.",
+  alternates: { canonical: absoluteUrl("/konular/is-hayati") },
+};
 
 const sources = [
   {

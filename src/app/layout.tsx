@@ -1,10 +1,46 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Toplumsal Cinsiyet Eşitliği",
-  description: "Eğitim ve öğrenme platformu",
+  // Yalnızca kök adres: dosya tabanlı görseller (ikon, paylaşım görseli)
+  // basePath'i kendileri ekler.
+  metadataBase: new URL(new URL(siteConfig.url).origin),
+  title: {
+    default: `${siteConfig.name} — Eğitim Platformu`,
+    template: `%s · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "toplumsal cinsiyet eşitliği",
+    "cinsiyet eşitliği",
+    "eğitim",
+    "flashcard",
+    "quiz",
+    "cam tavan",
+    "kalıp yargı",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — Eğitim Platformu`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Eğitim Platformu`,
+    description: siteConfig.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdfcfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0a0f" },
+  ],
 };
 
 export default function RootLayout({

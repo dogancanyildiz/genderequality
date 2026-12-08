@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import { loadFlashcards } from "@/lib/content";
 import { FlashcardView } from "@/components/flashcards/FlashcardView";
 import { Layers } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Flashcard ile Öğren",
+  description: "Toplumsal cinsiyet eşitliği kavramlarını 30 flashcard ile kategori kategori öğrenin.",
+  alternates: { canonical: absoluteUrl("/ogren") },
+};
 
 export default function OgrenPage() {
   const flashcards = loadFlashcards();

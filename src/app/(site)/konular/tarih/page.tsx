@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,6 +7,12 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { SourceList } from "@/components/topics/SourceList";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Türkiye'de Toplumsal Cinsiyet Eşitliğinin Tarihi",
+  description: "1924'ten 1935'e: Tevhid-i Tedrisat, Medeni Kanun, seçme ve seçilme hakkı ve ilk kadın milletvekilleri.",
+  alternates: { canonical: absoluteUrl("/konular/tarih") },
+};
 
 const ataturkReforms = [
   {

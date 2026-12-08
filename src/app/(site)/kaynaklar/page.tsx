@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 import { ExternalLink, Globe, MapPin, FileText } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Kaynaklar",
+  description: "UN Women, ILO, TÜİK ve diğer kurumların toplumsal cinsiyet eşitliği üzerine resmî sayfaları ve raporları.",
+  alternates: { canonical: absoluteUrl("/kaynaklar") },
+};
 
 const ULUSLARARASI = [
   {
