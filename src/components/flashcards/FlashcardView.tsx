@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useCallback } from "react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FlashcardCard } from "./FlashcardCard";
 import { FlashcardControls } from "./FlashcardControls";
@@ -15,7 +16,8 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [category, setCategory] = useState<string>("all");
-  const incrementFlashcardsSeen = useProgressStore((s) => s.incrementFlashcardsSeen);
+  const markFlashcardSeen = useProgressStore((s) => s.markFlashcardSeen);
+  const seenIds = useProgressStore((s) => s.seenFlashcardIds);
 
   const categories = useMemo(() => {
     const set = new Set(flashcards.map((f) => f.category));
@@ -27,19 +29,35 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
     return flashcards.filter((f) => f.category === category);
   }, [flashcards, category]);
 
+  // /ogren?kategori=... ile gelen kategori ön seçimi (konu sayfalarından)
   useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("kategori");
+    if (wanted && flashcards.some((f) => f.category === wanted)) {
+      setCategory(wanted);
+    }
+  }, [flashcards]);
+
+  const selectCategory = (cat: string) => {
+    setCategory(cat);
     setCurrentIndex(0);
     setFlipped(false);
-  }, [category]);
+  };
 
   const safeIndex = Math.min(currentIndex, Math.max(0, filtered.length - 1));
   const currentCard = filtered[safeIndex];
 
+  const currentId = currentCard?.id;
+
+  // Cevabı gören kullanıcı kartı "görmüş" sayılır; her kart bir kez sayılır.
+  const handleFlip = useCallback(() => {
+    if (!flipped && currentId) markFlashcardSeen(currentId);
+    setFlipped(!flipped);
+  }, [flipped, currentId, markFlashcardSeen]);
+
   const handleNext = useCallback(() => {
-    if (flipped) incrementFlashcardsSeen();
     setFlipped(false);
     setCurrentIndex((i) => Math.min(i + 1, filtered.length - 1));
-  }, [flipped, incrementFlashcardsSeen, filtered.length]);
+  }, [filtered.length]);
 
   const handlePrev = useCallback(() => {
     setFlipped(false);
@@ -59,12 +77,12 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
         handlePrev();
       } else if (e.key === " " && !onControl) {
         e.preventDefault();
-        setFlipped((f) => !f);
+        handleFlip();
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [handleNext, handlePrev]);
+  }, [handleNext, handlePrev, handleFlip]);
 
   if (filtered.length === 0) {
     return (
@@ -82,7 +100,7 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setCategory(cat)}
+              onClick={() => selectCategory(cat)}
               aria-pressed={category === cat}
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
@@ -97,27 +115,34 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
         </div>
       )}
 
-      {/* Zorluk badge */}
-      {currentCard.difficulty && (
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Zorluk:</span>
-          <span className={cn(
-            "rounded-full px-2.5 py-0.5 text-xs font-medium",
-            currentCard.difficulty === "kolay" && "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400",
-            currentCard.difficulty === "orta" && "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400",
-            currentCard.difficulty === "zor" && "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-400",
-          )}>
-            {currentCard.difficulty}
+      {/* Kart bilgisi */}
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        {currentCard.difficulty && (
+          <>
+            <span>Zorluk:</span>
+            <span className={cn(
+              "rounded-full px-2.5 py-0.5 font-medium",
+              currentCard.difficulty === "kolay" && "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-400",
+              currentCard.difficulty === "orta" && "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-400",
+              currentCard.difficulty === "zor" && "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-400",
+            )}>
+              {currentCard.difficulty}
+            </span>
+          </>
+        )}
+        <span>{currentCard.category}</span>
+        {seenIds.includes(currentCard.id) && (
+          <span className="ml-auto flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+            <Check className="h-3.5 w-3.5" aria-hidden /> Görüldü
           </span>
-          <span className="text-xs text-muted-foreground">— {currentCard.category}</span>
-        </div>
-      )}
+        )}
+      </div>
 
       <FlashcardCard
         front={currentCard.front}
         back={currentCard.back}
         isFlipped={flipped}
-        onFlip={() => setFlipped((f) => !f)}
+        onFlip={handleFlip}
       />
 
       <FlashcardControls

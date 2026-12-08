@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CheckCircle2, ChevronRight, Lightbulb } from "lucide-react";
+import { CheckCircle2, ChevronRight, Lightbulb, RotateCcw } from "lucide-react";
 import type { Scenario } from "@/lib/schemas";
 
 interface ScenarioCardProps {
   scenario: Scenario;
-  onComplete: () => void;
+  /** Kullanıcı bir seçenek işaretlediğinde (senaryo tamamlanmış sayılır) */
+  onDecide: () => void;
+  onBack: () => void;
 }
 
-export function ScenarioCard({ scenario, onComplete }: ScenarioCardProps) {
+export function ScenarioCard({ scenario, onDecide, onBack }: ScenarioCardProps) {
   const [selectedOption, setSelectedOption] = useState<{
     label: string;
     outcome: string;
@@ -20,9 +22,9 @@ export function ScenarioCard({ scenario, onComplete }: ScenarioCardProps) {
 
   if (selectedOption) {
     return (
-      <div className="space-y-5 animate-fade-up">
+      <div className="space-y-5 animate-fade-up" aria-live="polite">
         {/* Başlık */}
-        <h3 className="text-lg font-semibold">{scenario.title}</h3>
+        <h2 className="sr-only">{scenario.title}</h2>
 
         {/* Seçilen opsiyon */}
         <div className="rounded-xl border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/20 p-4 flex gap-3">
@@ -47,12 +49,20 @@ export function ScenarioCard({ scenario, onComplete }: ScenarioCardProps) {
           </p>
         </div>
 
-        <Button
-          onClick={() => { setSelectedOption(null); onComplete(); }}
-          className="w-full gap-2"
-        >
-          <CheckCircle2 className="h-4 w-4" /> Tamamla ve listeye dön
-        </Button>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          {scenario.options.length > 1 && (
+            <Button
+              variant="outline"
+              onClick={() => setSelectedOption(null)}
+              className="flex-1 gap-2"
+            >
+              <RotateCcw /> Diğer seçeneği dene
+            </Button>
+          )}
+          <Button onClick={onBack} className="flex-1 gap-2">
+            <CheckCircle2 /> Listeye dön
+          </Button>
+        </div>
       </div>
     );
   }
@@ -60,7 +70,7 @@ export function ScenarioCard({ scenario, onComplete }: ScenarioCardProps) {
   return (
     <div className="space-y-5">
       {/* Başlık */}
-      <h3 className="text-lg font-semibold">{scenario.title}</h3>
+      <h2 className="sr-only">{scenario.title}</h2>
 
       {/* Durum */}
       <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-5">
@@ -74,7 +84,8 @@ export function ScenarioCard({ scenario, onComplete }: ScenarioCardProps) {
         {scenario.options.map((opt, idx) => (
           <button
             key={opt.label}
-            onClick={() => setSelectedOption(opt)}
+            type="button"
+            onClick={() => { setSelectedOption(opt); onDecide(); }}
             className={cn(
               "w-full flex items-center gap-3 rounded-xl border-2 border-border bg-card p-4 text-left",
               "transition-all duration-200 hover:border-violet-300 hover:bg-violet-50 hover:shadow-md hover:shadow-violet-100",

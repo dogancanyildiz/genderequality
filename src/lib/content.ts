@@ -1,7 +1,6 @@
 import { z } from "zod";
 import {
   flashcardSchema,
-  quizQuestionSchema,
   quizSetSchema,
   scenarioSchema,
   glossaryTermSchema,

@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { platformLinks, topicLinks } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
-import { ProgressSummary } from "./ProgressSummary";
+import { ProgressHydrator, ProgressSummary, type ContentIds } from "./ProgressSummary";
 import { ThemeToggle } from "./ThemeToggle";
 
 const linkClass = (active: boolean) =>
@@ -18,7 +18,7 @@ const linkClass = (active: boolean) =>
       : "text-muted-foreground hover:bg-muted hover:text-foreground"
   );
 
-export function Navbar() {
+export function Navbar({ content }: { content: ContentIds }) {
   const pathname = usePathname();
   const isTopicActive = pathname.startsWith("/konular");
   const [topicsOpen, setTopicsOpen] = useState(false);
@@ -57,6 +57,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <ProgressHydrator />
       <div className="container flex h-14 items-center justify-between gap-4 px-4">
         <Link
           href="/"
@@ -126,7 +127,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <ProgressSummary className="hidden sm:flex" />
+          <ProgressSummary content={content} className="hidden sm:flex" />
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -150,7 +151,7 @@ export function Navbar() {
           className="lg:hidden border-t border-border/60 bg-background max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
         >
           <div className="container px-4 py-4 space-y-5">
-            <ProgressSummary className="flex sm:hidden" />
+            <ProgressSummary content={content} className="flex sm:hidden" />
             <MobileGroup title="Platform" links={platformLinks} pathname={pathname} />
             <MobileGroup title="Konular" links={topicLinks} pathname={pathname} />
           </div>

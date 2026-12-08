@@ -1,26 +1,77 @@
 "use client";
 
-import { useProgressStore } from "@/store/useProgressStore";
-import { cn } from "@/lib/utils";
+import { useEffect } from "react";
 import { BookOpen, HelpCircle, Layers } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { countValid, useProgressStore } from "@/store/useProgressStore";
 
-export function ProgressSummary({ className }: { className?: string }) {
-  const { flashcardsSeen, quizAnswered, scenariosCompleted } = useProgressStore();
+export interface ContentIds {
+  flashcardIds: string[];
+  quizSetIds: string[];
+  scenarioIds: string[];
+}
+
+/** Kayıtlı ilerlemeyi ilk çizimden sonra localStorage'dan yükler. */
+export function ProgressHydrator() {
+  useEffect(() => {
+    void useProgressStore.persist.rehydrate();
+  }, []);
+  return null;
+}
+
+export function ProgressSummary({
+  content,
+  className,
+}: {
+  content: ContentIds;
+  className?: string;
+}) {
+  const seen = useProgressStore((s) => s.seenFlashcardIds);
+  const scores = useProgressStore((s) => s.quizBestScores);
+  const completed = useProgressStore((s) => s.completedScenarioIds);
+
+  const items = [
+    {
+      icon: Layers,
+      label: "Görülen kart",
+      done: countValid(seen, content.flashcardIds),
+      total: content.flashcardIds.length,
+      color: "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300",
+    },
+    {
+      icon: HelpCircle,
+      label: "Tamamlanan quiz",
+      done: countValid(Object.keys(scores), content.quizSetIds),
+      total: content.quizSetIds.length,
+      color: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
+    },
+    {
+      icon: BookOpen,
+      label: "Tamamlanan senaryo",
+      done: countValid(completed, content.scenarioIds),
+      total: content.scenarioIds.length,
+      color: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300",
+    },
+  ];
 
   return (
-    <div className={cn("items-center gap-1.5", className)}>
-      <div className="flex items-center gap-1 rounded-full bg-violet-100 dark:bg-violet-900/30 px-2.5 py-1 text-xs font-medium text-violet-700 dark:text-violet-300">
-        <BookOpen className="h-3 w-3" />
-        <span>{flashcardsSeen}</span>
-      </div>
-      <div className="flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/30 px-2.5 py-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-        <HelpCircle className="h-3 w-3" />
-        <span>{quizAnswered}</span>
-      </div>
-      <div className="flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-        <Layers className="h-3 w-3" />
-        <span>{scenariosCompleted}</span>
-      </div>
-    </div>
+    <ul className={cn("items-center gap-1.5", className)} aria-label="İlerleme">
+      {items.map(({ icon: Icon, label, done, total, color }) => (
+        <li
+          key={label}
+          title={`${label}: ${done} / ${total}`}
+          className={cn(
+            "flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums",
+            color
+          )}
+        >
+          <Icon className="h-3 w-3" aria-hidden />
+          <span className="sr-only">{label}: </span>
+          <span>
+            {done}/{total}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

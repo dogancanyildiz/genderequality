@@ -4,88 +4,101 @@ import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
 import type { QuizQuestion } from "@/lib/schemas";
 
-interface QuizCardProps {
-  question: QuizQuestion;
-  onAnswer: (value: string) => void;
-  disabled?: boolean;
+export interface QuizOption {
+  label: string;
+  value: string;
 }
 
-export function QuizCard({ question, onAnswer, disabled }: QuizCardProps) {
-  const isTrueFalse = question.type === "true_false";
-  const options = isTrueFalse
-    ? [
-        { label: "Doğru", value: "true" },
-        { label: "Yanlış", value: "false" },
-      ]
-    : question.options ?? [];
+export const TRUE_FALSE_OPTIONS: QuizOption[] = [
+  { label: "Doğru", value: "true" },
+  { label: "Yanlış", value: "false" },
+];
 
-  const optionLetters = ["A", "B", "C", "D", "E"];
+interface QuizCardProps {
+  question: QuizQuestion;
+  /** Gösterilecek seçenekler (çoktan seçmelide karıştırılmış olabilir) */
+  options: QuizOption[];
+  /** Kullanıcının verdiği cevap; henüz cevaplanmadıysa null */
+  selected: string | null;
+  onAnswer: (value: string) => void;
+}
+
+const optionLetters = ["A", "B", "C", "D", "E", "F"];
+
+export function QuizCard({ question, options, selected, onAnswer }: QuizCardProps) {
+  const isTrueFalse = question.type === "true_false";
+  const answered = selected !== null;
 
   return (
     <div className="space-y-5">
-      {/* Soru kutusu */}
       <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-gradient-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-6">
-        <p className="text-sm font-medium text-violet-600 dark:text-violet-400 mb-2 uppercase tracking-wider">Soru</p>
-        <p className="text-lg font-medium leading-relaxed text-foreground">
-          {question.prompt}
+        <p className="text-sm font-medium text-violet-700 dark:text-violet-400 mb-2 uppercase tracking-wider">
+          {isTrueFalse ? "Doğru mu, yanlış mı?" : "Soru"}
         </p>
+        <h2 className="text-lg font-medium leading-relaxed text-foreground">
+          {question.prompt}
+        </h2>
       </div>
 
-      {/* Seçenekler */}
-      {isTrueFalse ? (
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={() => !disabled && onAnswer("true")}
-            disabled={disabled}
-            className={cn(
-              "flex items-center justify-center gap-2.5 rounded-xl border-2 p-4 text-base font-semibold transition-all duration-200",
-              "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:border-emerald-300 hover:shadow-md hover:shadow-emerald-100",
-              "dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 dark:hover:bg-emerald-900/40",
-              "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none"
-            )}
-          >
-            <Check className="h-5 w-5" />
-            Doğru
-          </button>
-          <button
-            onClick={() => !disabled && onAnswer("false")}
-            disabled={disabled}
-            className={cn(
-              "flex items-center justify-center gap-2.5 rounded-xl border-2 p-4 text-base font-semibold transition-all duration-200",
-              "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-300 hover:shadow-md hover:shadow-rose-100",
-              "dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-400 dark:hover:bg-rose-900/40",
-              "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none"
-            )}
-          >
-            <X className="h-5 w-5" />
-            Yanlış
-          </button>
-        </div>
-      ) : (
-        <div className="space-y-2.5">
-          {options.map((opt, idx) => (
+      <div
+        role="group"
+        aria-label="Seçenekler"
+        className={cn(isTrueFalse ? "grid grid-cols-2 gap-3" : "space-y-2.5")}
+      >
+        {options.map((opt, idx) => {
+          const isCorrect = opt.value === question.correct;
+          const isSelected = opt.value === selected;
+          const state = !answered
+            ? "idle"
+            : isCorrect
+              ? "correct"
+              : isSelected
+                ? "wrong"
+                : "dimmed";
+
+          return (
             <button
               key={opt.value}
-              onClick={() => !disabled && onAnswer(opt.value)}
-              disabled={disabled}
+              type="button"
+              onClick={() => onAnswer(opt.value)}
+              disabled={answered}
+              data-state={state}
               className={cn(
-                "w-full flex items-center gap-3 rounded-xl border-2 border-border p-3.5 text-left transition-all duration-200",
-                "hover:border-violet-300 hover:bg-violet-50 hover:shadow-md hover:shadow-violet-100",
-                "dark:hover:border-violet-700 dark:hover:bg-violet-950/30",
-                "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-border disabled:hover:bg-transparent disabled:hover:shadow-none"
+                "w-full flex items-center gap-3 rounded-xl border-2 p-3.5 text-left transition-colors duration-200",
+                isTrueFalse && "justify-center p-4 text-base font-semibold",
+                state === "idle" &&
+                  "border-border hover:border-violet-300 hover:bg-violet-50 dark:hover:border-violet-700 dark:hover:bg-violet-950/30",
+                state === "correct" &&
+                  "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200",
+                state === "wrong" &&
+                  "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200",
+                state === "dimmed" && "border-border opacity-50"
               )}
             >
-              <span className={cn(
-                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                "bg-muted text-muted-foreground"
-              )}>
-                {optionLetters[idx]}
+              {!isTrueFalse && (
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
+                  {optionLetters[idx]}
+                </span>
+              )}
+              <span className={cn(!isTrueFalse && "flex-1 text-sm leading-snug")}>
+                {opt.label}
               </span>
-              <span className="text-sm leading-snug">{opt.label}</span>
+              {state === "correct" && (
+                <>
+                  <Check className="h-5 w-5 shrink-0" aria-hidden />
+                  <span className="sr-only">(doğru cevap)</span>
+                </>
+              )}
+              {state === "wrong" && (
+                <>
+                  <X className="h-5 w-5 shrink-0" aria-hidden />
+                  <span className="sr-only">(sizin cevabınız, yanlış)</span>
+                </>
+              )}
             </button>
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
     </div>
   );
 }

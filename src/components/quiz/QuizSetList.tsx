@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { PlayCircle, HelpCircle, BookOpen, History, Sun, Briefcase } from "lucide-react";
+import { useProgressStore } from "@/store/useProgressStore";
 import type { QuizSet } from "@/lib/schemas";
 
 const setIcons: Record<string, React.ElementType> = {
@@ -29,6 +29,8 @@ interface QuizSetListProps {
 }
 
 export function QuizSetList({ sets, onSelect }: QuizSetListProps) {
+  const bestScores = useProgressStore((s) => s.quizBestScores);
+
   if (sets.length === 0) {
     return <p className="text-muted-foreground">Henüz quiz yok.</p>;
   }
@@ -38,10 +40,12 @@ export function QuizSetList({ sets, onSelect }: QuizSetListProps) {
       {sets.map((set) => {
         const Icon = setIcons[set.id] ?? PlayCircle;
         const gradient = setColors[set.id] ?? "from-violet-500 to-purple-500";
+        const best = bestScores[set.id];
 
         return (
           <button
             key={set.id}
+            type="button"
             onClick={() => onSelect(set)}
             className={cn(
               "group relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 text-left",
@@ -63,13 +67,20 @@ export function QuizSetList({ sets, onSelect }: QuizSetListProps) {
             </div>
 
             {/* Alt kısım */}
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground bg-muted rounded-full px-2.5 py-1">
-                {set.questions.length} soru
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5">
+                <span className="text-xs text-muted-foreground bg-muted rounded-full px-2.5 py-1">
+                  {set.questions.length} soru
+                </span>
+                {best && (
+                  <span className="text-xs font-medium rounded-full px-2.5 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                    En iyi: {best.correct}/{best.total}
+                  </span>
+                )}
               </span>
-              <Button size="sm" variant="ghost" className="h-7 gap-1 text-xs group-hover:text-primary">
-                Başla <PlayCircle className="h-3.5 w-3.5" />
-              </Button>
+              <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground group-hover:text-primary">
+                {best ? "Tekrar çöz" : "Başla"} <PlayCircle className="h-3.5 w-3.5" aria-hidden />
+              </span>
             </div>
           </button>
         );
