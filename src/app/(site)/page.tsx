@@ -11,18 +11,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import {
-  BookOpen,
-  Scale,
-  Users,
-  ArrowRight,
-  Dna,
-  Globe,
-  History,
-  Briefcase,
-  Home,
-  Lightbulb,
-} from "lucide-react";
+import { Scale, Users, ArrowRight, Dna, Globe } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { topicHref, topicIndex } from "@/content/topicIndex";
+import { topics } from "@/content/topics";
+import { toneText } from "@/components/topics/tones";
 
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/") },
@@ -174,96 +167,31 @@ export default function HomePage() {
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Card className="transition-shadow hover:shadow-md">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-purple-500" />
-                <CardTitle className="text-base">
-                  Toplumsal Cinsiyet Nedir?
-                </CardTitle>
-              </div>
-              <CardDescription>
-                Kavramın tanımı, tarihi ve neden ortaya çıktığı.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/konular/toplumsal-cinsiyet">Oku</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="transition-shadow hover:shadow-md">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <History className="h-5 w-5 text-amber-500" />
-                <CardTitle className="text-base">
-                  Türkiye&apos;de Tarih
-                </CardTitle>
-              </div>
-              <CardDescription>
-                Atatürk devrimleri ve kadın haklarının tarihsel gelişimi.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/konular/tarih">Oku</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="transition-shadow hover:shadow-md">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Briefcase className="h-5 w-5 text-blue-500" />
-                <CardTitle className="text-base">İş Hayatı</CardTitle>
-              </div>
-              <CardDescription>
-                Kadın ve erkeklerin iş hayatında yaşadığı eşitsizlikler.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/konular/is-hayati">Oku</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="transition-shadow hover:shadow-md">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Home className="h-5 w-5 text-green-500" />
-                <CardTitle className="text-base">
-                  Günlük Yaşam ve Kalıplar
-                </CardTitle>
-              </div>
-              <CardDescription>
-                Toplumsal beklentiler, kalıp yargılar ve günlük örnekler.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/konular/gunluk-yasam">Oku</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="transition-shadow hover:shadow-md">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Lightbulb className="h-5 w-5 text-rose-500" />
-                <CardTitle className="text-base">Çözüm Önerileri</CardTitle>
-              </div>
-              <CardDescription>
-                Bireysel, kurumsal ve toplumsal düzeyde neler yapılabilir?
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild variant="secondary" size="sm">
-                <Link href="/konular/cozumler">Oku</Link>
-              </Button>
-            </CardContent>
-          </Card>
+          {topics.map((topic) => {
+            const Icon = topic.card.icon;
+            const label = topicIndex.find((t) => t.slug === topic.slug)?.label ?? topic.title;
+            return (
+              <Card key={topic.slug} className="relative transition-shadow hover:shadow-md">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Icon aria-hidden className={cn("h-5 w-5 shrink-0", toneText[topic.card.tone])} />
+                    <CardTitle className="text-base">
+                      <h3>{label}</h3>
+                    </CardTitle>
+                  </div>
+                  <CardDescription>{topic.card.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild variant="secondary" size="sm">
+                    {/* after:inset-0 ile kartın tamamı tıklanabilir */}
+                    <Link href={topicHref(topic.slug)} className="after:absolute after:inset-0">
+                      Oku<span className="sr-only">: {label}</span>
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 

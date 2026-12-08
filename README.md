@@ -84,12 +84,7 @@ src/
 │       ├── kavramlar/page.tsx      # Kavramlar sözlüğü
 │       ├── kaynaklar/page.tsx      # Kaynaklar
 │       ├── hakkimizda/page.tsx     # Hakkımızda
-│       └── konular/
-│           ├── toplumsal-cinsiyet/ # Kavram tanımı ve tarihçe
-│           ├── tarih/              # Türkiye'de tarih + Atatürk devrimleri
-│           ├── is-hayati/          # İş hayatında eşitsizlikler
-│           ├── gunluk-yasam/       # Kalıplar ve günlük örnekler
-│           └── cozumler/           # Çözüm önerileri
+│       └── konular/[slug]/page.tsx # Tüm konu sayfaları (tek şablon, statik üretim)
 │
 ├── components/
 │   ├── layout/
@@ -110,10 +105,16 @@ src/
 │   │   └── ScenarioCard.tsx        # Senaryo + seçenek + sonuç
 │   ├── kavramlar/
 │   │   └── GlossaryView.tsx        # Arama + filtre + custom accordion
+│   ├── topics/
+│   │   ├── TopicPage.tsx           # Konu sayfası şablonu (başlık, bölümler, kaynakça)
+│   │   ├── TopicBlocks.tsx         # Blok türleri (kart, zaman çizelgesi, alıntı, rakamlar…)
+│   │   └── SourceList.tsx          # Kaynakça
 │   └── ui/                         # shadcn/ui bileşenleri
 │
 ├── content/
-│   └── demoContent.ts              # Tüm içerik (flashcard, quiz, senaryo, sözlük)
+│   ├── demoContent.ts              # Flashcard, quiz, senaryo ve sözlük içeriği
+│   ├── topics.ts                   # Konu sayfalarının içeriği (bölümler, bloklar, kaynaklar)
+│   └── topicIndex.ts               # Konu sırası ve menü etiketleri
 │
 ├── lib/
 │   ├── schemas.ts                  # Zod şemaları (Flashcard, Quiz, Scenario, GlossaryTerm)
@@ -136,6 +137,14 @@ Tüm içerik `src/content/demoContent.ts` dosyasında düz TypeScript olarak tut
 | Quiz seti | 6 set (27 toplam soru) |
 | Senaryo | 8 senaryo |
 | Sözlük terimi | 21 kavram |
+
+### Konu Sayfası Eklemek
+
+Konu sayfaları `src/content/topics.ts` içindeki verilerden üretilir. Yeni bir konu için
+`topicIndex.ts` dosyasına `slug` ve menü etiketini, `topics.ts` dosyasına da bölümleri
+(`cards`, `steps`, `timeline`, `quote`, `callout`, `figures` blokları), kaynakları ve
+ilgili quiz/flashcard bağlantılarını ekleyin. Menü, ana sayfa kartları, site haritası ve
+önceki/sonraki gezinme kendiliğinden güncellenir.
 
 ### İçerik Eklemek
 

@@ -1,3 +1,5 @@
+import { topicHref, topicIndex } from "@/content/topicIndex";
+
 export interface NavLink {
   href: string;
   label: string;
@@ -12,10 +14,7 @@ export const platformLinks: NavLink[] = [
   { href: "/hakkimizda", label: "Hakkımızda" },
 ];
 
-export const topicLinks: NavLink[] = [
-  { href: "/konular/toplumsal-cinsiyet", label: "Toplumsal Cinsiyet Nedir?" },
-  { href: "/konular/tarih", label: "Türkiye'de Tarih" },
-  { href: "/konular/is-hayati", label: "İş Hayatı" },
-  { href: "/konular/gunluk-yasam", label: "Günlük Yaşam ve Kalıplar" },
-  { href: "/konular/cozumler", label: "Çözüm Önerileri" },
-];
+export const topicLinks: NavLink[] = topicIndex.map(({ slug, label }) => ({
+  href: topicHref(slug),
+  label,
+}));
