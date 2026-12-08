@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { SourceList } from "@/components/topics/SourceList";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 
 const ataturkReforms = [
@@ -10,43 +11,65 @@ const ataturkReforms = [
     year: "1924",
     title: "Tevhid-i Tedrisat",
     description:
-      "Eğitimde fırsat eşitliği sağlanarak kız ve erkek çocuklarının aynı müfredatla eğitim almasının yolu açıldı.",
+      "Eğitim tek çatı altında birleştirildi; kız ve erkek çocuklarının aynı müfredatla eğitim almasının yolu açıldı.",
     color: "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300",
   },
   {
     year: "1926",
     title: "Medeni Kanun",
     description:
-      "Aile içinde hukuki eşitlik tesis edildi; boşanma hakkı, miras paylaşımında adalet ve evlilik yaşı düzenlemeleri getirildi.",
+      "Resmî nikâh ve tek eşlilik esas alındı; kadınlara boşanma, velayet ve mirasta eşit haklar tanındı, evlilik için asgari yaş belirlendi.",
     color: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
+  },
+  {
+    year: "1928",
+    title: "Harf Devrimi",
+    description:
+      "Yeni Türk alfabesine geçildi; ardından açılan Millet Mektepleri kadın ve erkek yetişkinlere okuma yazma öğretmeyi hedefledi.",
+    color: "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300",
   },
   {
     year: "1930",
     title: "Belediye Seçimlerinde Oy Hakkı",
     description:
-      "Kadınların yerel yönetimlerde söz sahibi olması ve demokratik süreçlere katılımı sağlandı.",
+      "Kadınlar belediye seçimlerinde seçme ve seçilme hakkını kazanarak yerel yönetimlerde söz sahibi oldu.",
     color: "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300",
   },
   {
-    year: "1934",
-    title: "Genel Seçimlerde Oy Hakkı",
+    year: "1933",
+    title: "Köy Yönetimine Katılım",
     description:
-      "Türk kadınları, Avrupa'nın birçok gelişmiş ülkesinden çok daha önce seçme ve seçilme hakkını elde ederek siyasete katıldı.",
+      "Köy Kanunu'nda yapılan değişiklikle kadınlar muhtar seçme ve ihtiyar heyetine seçilme hakkını elde etti.",
+    color: "bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300",
+  },
+  {
+    year: "1934",
+    title: "Genel Seçimlerde Seçme ve Seçilme Hakkı",
+    description:
+      "5 Aralık 1934'te yapılan anayasa değişikliğiyle kadınlar milletvekili seçme ve seçilme hakkını kazandı; bu, Avrupa'daki birçok ülkeden daha erken bir tarihtir.",
     color: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
   },
   {
     year: "1935",
-    title: "Kamu Görevlerine Atanma",
+    title: "İlk Kadın Milletvekilleri",
     description:
-      "Kadınlara kamu hizmetlerinde görev alma hakkı tanınarak çalışma hayatında eşit temsilin önü açıldı.",
+      "Şubat 1935 seçimleriyle 17 kadın milletvekili Türkiye Büyük Millet Meclisi'ne girdi; 1936'daki ara seçimle bu sayı 18'e yükseldi.",
     color: "bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300",
   },
+];
+
+const sources = [
   {
-    year: "1926+",
-    title: "Kültürel Reformlar",
-    description:
-      "Latin alfabesine geçiş, modern giyim ve toplumsal hayatta laikleşme adımlarıyla kadınlar kamusal alanda daha görünür hale geldi.",
-    color: "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300",
+    label: "Atatürk Ansiklopedisi — Kadın Temsiliyeti ve 1935 Seçimleri",
+    url: "https://ataturkansiklopedisi.gov.tr/bilgi/kadin-temsiliyeti-ve-1935-secimleri/",
+  },
+  {
+    label: "Türkiye Büyük Millet Meclisi",
+    url: "https://www.tbmm.gov.tr",
+  },
+  {
+    label: "Aile ve Sosyal Hizmetler Bakanlığı — Kadının Statüsü Genel Müdürlüğü",
+    url: "https://www.aile.gov.tr/ksgm/",
   },
 ];
 
@@ -85,7 +108,7 @@ export default function TarihPage() {
               ilerleyebilir mi?
             </p>
             <p className="text-sm font-semibold text-muted-foreground">
-              — Mustafa Kemal Atatürk
+              — Mustafa Kemal Atatürk (günümüz Türkçesiyle)
             </p>
           </div>
         </div>
@@ -95,7 +118,7 @@ export default function TarihPage() {
 
       {/* Timeline */}
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Atatürk&apos;ün Devrimleri</h2>
+        <h2 className="text-xl font-semibold">Cumhuriyet&apos;in İlk Yıllarında Atılan Adımlar</h2>
         <p className="text-sm text-muted-foreground">
           Atatürk&apos;ün ileri görüşlü devrimleri, cinsiyet kalıplarını yıkarak
           her iki cinsiyetin de bilim, sanat ve çalışma hayatında &quot;eşit
@@ -157,6 +180,8 @@ export default function TarihPage() {
           </Card>
         </div>
       </section>
+
+      <SourceList sources={sources} />
 
       {/* Navigasyon */}
       <div className="flex items-center justify-between pt-4">

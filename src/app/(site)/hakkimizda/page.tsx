@@ -55,7 +55,7 @@ export default function HakkimizdaPage() {
 
         <InfoCard icon={FileCheck} title="İçerik İlkesi" color="bg-gradient-to-br from-emerald-500 to-teal-500">
           <p>
-            Metinler eğitim odaklı, nötr ve kültürel olarak duyarlı tutulur. Siyasi advocacy yapılmaz; odak tanımlar, eşitlik kavramları ve saygılı rehberliktir.
+            Metinler eğitim odaklı, nötr ve kültürel olarak duyarlı tutulur. Siyasi savunuculuk yapılmaz; odak tanımlar, eşitlik kavramları ve saygılı rehberliktir.
           </p>
           <ul className="list-disc list-inside space-y-1 mt-2">
             <li>Nötr ve eğitim odaklı dil</li>
@@ -67,7 +67,17 @@ export default function HakkimizdaPage() {
 
         <InfoCard icon={Mail} title="İletişim ve Katkı" color="bg-gradient-to-br from-amber-500 to-orange-500">
           <p>
-            Proje, eğitim ve öğrenme amacıyla geliştirilmiş bir platformdur. Öneri veya katkı için ileride iletişim bilgileri eklenebilir.
+            Proje açık kaynaklıdır. Hata bildirmek, içerik önermek veya katkı
+            sağlamak için{" "}
+            <a
+              href="https://github.com/dogancanyildiz/genderequality"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              GitHub deposunu
+            </a>{" "}
+            ziyaret edebilir, bir konu (issue) açabilirsiniz.
           </p>
         </InfoCard>
       </div>

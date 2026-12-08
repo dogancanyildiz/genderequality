@@ -9,12 +9,12 @@ const ULUSLARARASI = [
   {
     title: "CEDAW",
     description: "Kadına Karşı Her Türlü Ayrımcılığın Önlenmesi Sözleşmesi. BM sözleşme metni ve yorumları.",
-    url: "https://www.un.org/womenwatch/daw/cedaw/",
+    url: "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-elimination-all-forms-discrimination-against-women",
   },
   {
     title: "ILO — Cinsiyet eşitliği",
     description: "Uluslararası Çalışma Örgütü; iş hayatında eşitlik, ücret eşitliği ve ebeveyn izinleri konularında standartlar ve rehberler.",
-    url: "https://www.ilo.org/global/topics/equality-and-discrimination/gender-equality/lang--en/index.htm",
+    url: "https://www.ilo.org/topics/gender-equality-and-non-discrimination",
   },
   {
     title: "WHO — Toplumsal cinsiyet ve sağlık",
@@ -27,7 +27,7 @@ const TURKIYE = [
   {
     title: "TÜİK — Toplumsal cinsiyet istatistikleri",
     description: "Türkiye İstatistik Kurumu; cinsiyete göre eğitim, istihdam, gelir ve benzeri alanlarda resmi istatistikler.",
-    url: "https://www.tuik.gov.tr",
+    url: "https://data.tuik.gov.tr",
   },
   {
     title: "KSGM",
@@ -50,7 +50,7 @@ const RAPORLAR = [
   {
     title: "Global Gender Gap Report (WEF)",
     description: "Dünya Ekonomik Forumu; ülkelere göre toplumsal cinsiyet uçurumu endeksi.",
-    url: "https://www.weforum.org/publications/global-gender-gap-report-2024/",
+    url: "https://www.weforum.org/publications/global-gender-gap-report-2026/",
   },
 ];
 

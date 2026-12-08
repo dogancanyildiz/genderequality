@@ -164,7 +164,7 @@ export default function HomePage() {
         <div className="space-y-1">
           <h2 className="text-2xl font-semibold">Konuları Keşfet</h2>
           <p className="text-muted-foreground">
-            PDF içeriklerinden hazırlanmış detaylı konu sayfaları.
+            Tanımdan çözüm önerilerine, beş başlıkta ayrıntılı konu anlatımı.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

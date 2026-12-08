@@ -4,13 +4,13 @@ Toplumsal cinsiyet eşitliği kavramlarını flashcard, quiz ve senaryo tabanlı
 
 ## Özellikler
 
-- **Konular** — PDF kaynaklı, 5 detaylı konu sayfası (kavram tanımı, Türkiye tarihi, iş hayatı, günlük yaşam, çözümler)
+- **Konular** — Kaynak gösterimli 5 detaylı konu sayfası (kavram tanımı, Türkiye tarihi, iş hayatı, günlük yaşam, çözümler)
 - **Flashcard** — 30 kart, 8 kategori, 3D çevirme animasyonu, zorluk seviyesi
-- **Quiz** — 6 quiz seti, doğru/yanlış + çoktan seçmeli, anlık geri bildirim, skor ekranı
+- **Quiz** — 6 quiz seti, doğru/yanlış + çoktan seçmeli, açıklamalı geri bildirim, cevap dökümü ve en iyi skor
 - **Senaryolar** — 8 gerçek yaşam senaryosu, seçim bazlı sonuçlar ve açıklamalar
-- **Kavramlar** — 20 terimlik aranabilir/filtrelenebilir sözlük
+- **Kavramlar** — 21 terimlik aranabilir/filtrelenebilir sözlük, birbirine bağlı ilgili kavramlar
 - **Kaynaklar** — Uluslararası ve ulusal referans linkleri
-- **İlerleme takibi** — Navbar'da flashcard/quiz/senaryo sayacı (localStorage ile kalıcı)
+- **İlerleme takibi** — Görülen kartlar, tamamlanan quiz ve senaryolar (localStorage ile kalıcı)
 - **Dark/Light mode** — Tam tema desteği
 
 ## Teknolojiler
@@ -113,9 +113,9 @@ Tüm içerik `src/content/demoContent.ts` dosyasında düz TypeScript olarak tut
 | Tür | Adet |
 |---|---|
 | Flashcard | 30 kart (8 kategori) |
-| Quiz seti | 6 set (30 toplam soru) |
+| Quiz seti | 6 set (27 toplam soru) |
 | Senaryo | 8 senaryo |
-| Sözlük terimi | 20 kavram |
+| Sözlük terimi | 21 kavram |
 
 ### İçerik Eklemek
 

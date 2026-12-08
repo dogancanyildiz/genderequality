@@ -3,7 +3,45 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { SourceList } from "@/components/topics/SourceList";
 import { ArrowLeft, ArrowRight, TrendingDown, BarChart2, ShieldAlert, HardHat, HeartCrack, Wallet } from "lucide-react";
+
+const sources = [
+  {
+    label: "ILO — Towards Pay Equity (2026): küresel cinsiyet ücret farkı",
+    url: "https://www.ilo.org/resource/news/towards-pay-equity-laws-wages-care-policies-and-social-dialogue-are-key",
+  },
+  {
+    label: "TÜİK — İstatistiklerle Kadın, 2025 (2024 Hanehalkı İşgücü Araştırması verileri)",
+    url: "https://data.tuik.gov.tr",
+  },
+  {
+    label: "Dünya Ekonomik Forumu — Global Gender Gap Report 2026",
+    url: "https://www.weforum.org/publications/global-gender-gap-report-2026/",
+  },
+  {
+    label: "Eurostat — Accidents at work statistics",
+    url: "https://ec.europa.eu/eurostat/statistics-explained/index.php/Accidents_at_work_statistics",
+  },
+];
+
+const figures = [
+  {
+    value: "≈ %20",
+    label: "Dünya genelinde ücretli çalışan kadınlar, erkeklerden ortalama bu kadar daha az kazanıyor.",
+    source: "ILO, 2026",
+  },
+  {
+    value: "%36,8 – %72",
+    label: "Türkiye'de 15 yaş üstü kadınların ve erkeklerin işgücüne katılma oranı.",
+    source: "TÜİK, 2024 verisi",
+  },
+  {
+    value: "%69,2",
+    label: "Küresel cinsiyet uçurumunun kapanan kısmı; bu hızla tam eşitliğe yaklaşık 120 yıl var.",
+    source: "WEF, 2026",
+  },
+];
 
 export default function IsHayatiPage() {
   return (
@@ -28,6 +66,20 @@ export default function IsHayatiPage() {
         </p>
       </section>
 
+      {/* Rakamlarla */}
+      <section aria-labelledby="rakamlar-baslik" className="space-y-3">
+        <h2 id="rakamlar-baslik" className="text-xl font-semibold">Rakamlarla</h2>
+        <dl className="grid gap-3 sm:grid-cols-3">
+          {figures.map((f) => (
+            <div key={f.value} className="rounded-lg border p-4 space-y-1.5">
+              <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
+              <dd className="text-2xl font-bold tracking-tight text-primary tabular-nums">{f.value}</dd>
+              <dd className="text-xs text-muted-foreground">{f.source}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <Separator />
 
       {/* Kadınların eşitsizlikleri */}
@@ -48,9 +100,10 @@ export default function IsHayatiPage() {
               </div>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Kadınların aynı pozisyonda ve benzer yetkinliklerde çalışmasına
-              rağmen erkeklerden daha düşük ücret alması, küresel çapta
-              süregelen bir eşitsizliktir.
+              Kadınlar ortalamada erkeklerden daha düşük ücret alır. Fark;
+              aynı işe farklı ücret ödenmesinden, kadınların düşük ücretli
+              sektörlerde yoğunlaşmasından ve bakım yükü nedeniyle kariyere
+              ara verilmesinden kaynaklanır.
             </CardContent>
           </Card>
           <Card>
@@ -115,8 +168,9 @@ export default function IsHayatiPage() {
               </div>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              İş kazaları sonucu meydana gelen ölümlerin büyük çoğunluğu
-              tehlikeli sektörlerde çalışan erkeklerden oluşmaktadır.
+              İnşaat, madencilik ve taşımacılık gibi riskli sektörlerde
+              çalışanların çoğu erkektir; bu nedenle ölümlü iş kazalarında
+              hayatını kaybedenlerin büyük çoğunluğunu erkekler oluşturur.
             </CardContent>
           </Card>
           <Card>
@@ -127,9 +181,9 @@ export default function IsHayatiPage() {
               </div>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Erkek çalışanların önemli bir kısmı, kalıplaşmış &quot;güçlü
-              erkek&quot; imajı nedeniyle stres ve ruh sağlığı sorunlarını
-              gizlemektedir.
+              Kalıplaşmış &quot;güçlü erkek&quot; imajı, erkek çalışanların
+              stres ve ruh sağlığı sorunlarını dile getirmesini ve destek
+              aramasını zorlaştırabilir.
             </CardContent>
           </Card>
           <Card>
@@ -140,9 +194,9 @@ export default function IsHayatiPage() {
               </div>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Erkeklerin büyük bir kesimi, ailevi sorumluluklar ve sağlayıcı
-              rolü üzerindeki yoğun baskı nedeniyle kariyer tercihlerinde
-              kısıtlanmaktadır.
+              Ailenin geçimini tek başına sağlama beklentisi, erkeklerin
+              kariyer tercihlerini, çalışma saatlerini ve bakım
+              sorumluluklarına ayırabildiği zamanı kısıtlayabilir.
             </CardContent>
           </Card>
         </div>
@@ -182,6 +236,8 @@ export default function IsHayatiPage() {
           </div>
         </div>
       </section>
+
+      <SourceList sources={sources} />
 
       {/* Navigasyon */}
       <div className="flex items-center justify-between pt-4">
