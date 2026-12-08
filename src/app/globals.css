@@ -127,3 +127,14 @@
     hsl(220 70% 60% / 0.06) 100%
   );
 }
+
+/* Hareket azaltma tercihine saygı */
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+}

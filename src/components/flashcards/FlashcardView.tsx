@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { FlashcardCard } from "./FlashcardCard";
 import { FlashcardControls } from "./FlashcardControls";
@@ -35,16 +35,36 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
   const safeIndex = Math.min(currentIndex, Math.max(0, filtered.length - 1));
   const currentCard = filtered[safeIndex];
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (flipped) incrementFlashcardsSeen();
     setFlipped(false);
     setCurrentIndex((i) => Math.min(i + 1, filtered.length - 1));
-  };
+  }, [flipped, incrementFlashcardsSeen, filtered.length]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setFlipped(false);
     setCurrentIndex((i) => Math.max(i - 1, 0));
-  };
+  }, []);
+
+  // Klavye kısayolları: ok tuşları ile gezin, Space ile çevir. Odak bir
+  // buton/bağlantı/giriş alanındayken o öğenin kendi davranışına karışma.
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target as HTMLElement | null;
+      const onControl = !!target?.closest("button, a, input, textarea, select, [role='button']");
+      if (e.key === "ArrowRight") {
+        handleNext();
+      } else if (e.key === "ArrowLeft") {
+        handlePrev();
+      } else if (e.key === " " && !onControl) {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [handleNext, handlePrev]);
 
   if (filtered.length === 0) {
     return (
@@ -63,6 +83,7 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
             <button
               key={cat}
               onClick={() => setCategory(cat)}
+              aria-pressed={category === cat}
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
                 category === cat

@@ -1,22 +1,7 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import { platformLinks, topicLinks } from "@/lib/navigation";
 
-const platformLinks = [
-  { href: "/ogren", label: "Öğren" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/senaryolar", label: "Senaryolar" },
-  { href: "/kavramlar", label: "Kavramlar" },
-  { href: "/kaynaklar", label: "Kaynaklar" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
-];
-
-const konularLinks = [
-  { href: "/konular/toplumsal-cinsiyet", label: "Toplumsal Cinsiyet Nedir?" },
-  { href: "/konular/tarih", label: "Türkiye'de Tarih" },
-  { href: "/konular/is-hayati", label: "İş Hayatı" },
-  { href: "/konular/gunluk-yasam", label: "Günlük Yaşam ve Kalıplar" },
-  { href: "/konular/cozumler", label: "Çözüm Önerileri" },
-];
 
 export function Footer() {
   return (
@@ -57,7 +42,7 @@ export function Footer() {
           <div className="space-y-3">
             <p className="text-xs font-semibold text-foreground uppercase tracking-wider">Konular</p>
             <ul className="space-y-2">
-              {konularLinks.map(({ href, label }) => (
+              {topicLinks.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}

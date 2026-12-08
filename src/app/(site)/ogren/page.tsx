@@ -15,8 +15,8 @@ export default function OgrenPage() {
         </div>
         <h1 className="text-2xl font-bold">Kavramları Öğren</h1>
         <p className="text-sm text-muted-foreground max-w-lg">
-          Kategorileri seçin, karta tıklayarak veya Space/Enter ile çevirin.
-          Önceki ve sonraki butonlarıyla ilerleyin.
+          Kategori seçin, karta tıklayarak veya Space ile çevirin. Önceki ve
+          sonraki butonlarıyla ya da ← → ok tuşlarıyla ilerleyin.
         </p>
         <p className="text-xs text-muted-foreground">
           Toplam <span className="font-medium text-foreground">{flashcards.length}</span> kart

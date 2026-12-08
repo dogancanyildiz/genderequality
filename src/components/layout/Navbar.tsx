@@ -3,54 +3,61 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { platformLinks, topicLinks } from "@/lib/navigation";
+import { Button } from "@/components/ui/button";
 import { ProgressSummary } from "./ProgressSummary";
 import { ThemeToggle } from "./ThemeToggle";
-import { ChevronDown } from "lucide-react";
 
-const navItems = [
-  { href: "/ogren", label: "Öğren" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/senaryolar", label: "Senaryolar" },
-  { href: "/kavramlar", label: "Kavramlar" },
-  { href: "/kaynaklar", label: "Kaynaklar" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
-];
-
-const konularItems = [
-  { href: "/konular/toplumsal-cinsiyet", label: "Toplumsal Cinsiyet Nedir?" },
-  { href: "/konular/tarih", label: "Türkiye'de Tarih" },
-  { href: "/konular/is-hayati", label: "İş Hayatı" },
-  { href: "/konular/gunluk-yasam", label: "Günlük Yaşam ve Kalıplar" },
-  { href: "/konular/cozumler", label: "Çözüm Önerileri" },
-];
+const linkClass = (active: boolean) =>
+  cn(
+    "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+    active
+      ? "bg-primary/10 text-primary"
+      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+  );
 
 export function Navbar() {
   const pathname = usePathname();
-  const isKonularActive = pathname.startsWith("/konular");
-  const [open, setOpen] = useState(false);
+  const isTopicActive = pathname.startsWith("/konular");
+  const [topicsOpen, setTopicsOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const topicsButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Dışarı tıklayınca kapat
+  // Dışarı tıklayınca veya Escape ile kapat
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setOpen(false);
+        setTopicsOpen(false);
       }
     }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setTopicsOpen((wasOpen) => {
+        if (wasOpen) topicsButtonRef.current?.focus();
+        return false;
+      });
+      setMobileOpen(false);
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  // Sayfa değişince kapat
+  // Sayfa değişince menüleri kapat
   useEffect(() => {
-    setOpen(false);
+    setTopicsOpen(false);
+    setMobileOpen(false);
   }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container flex h-14 items-center justify-between gap-4 px-4">
-        {/* Logo */}
         <Link
           href="/"
           className="font-bold tracking-tight gradient-text shrink-0 text-base"
@@ -58,72 +65,128 @@ export function Navbar() {
           Cinsiyet Eşitliği
         </Link>
 
-        {/* Nav */}
-        <nav className="flex items-center gap-0.5">
-          {navItems.map(({ href, label }) => (
+        {/* Masaüstü menü */}
+        <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-0.5">
+          {platformLinks.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className={cn(
-                "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
-                pathname === href
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
+              aria-current={pathname === href ? "page" : undefined}
+              className={linkClass(pathname === href)}
             >
               {label}
             </Link>
           ))}
 
-          {/* Konular dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
-              onClick={() => setOpen((v) => !v)}
-              className={cn(
-                "flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
-                isKonularActive || open
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
+              ref={topicsButtonRef}
+              type="button"
+              onClick={() => setTopicsOpen((v) => !v)}
+              aria-expanded={topicsOpen}
+              aria-controls="konular-menu"
+              className={cn(linkClass(isTopicActive || topicsOpen), "flex items-center gap-1")}
             >
               Konular
               <ChevronDown
+                aria-hidden
                 className={cn(
                   "h-3.5 w-3.5 transition-transform duration-200",
-                  open && "rotate-180"
+                  topicsOpen && "rotate-180"
                 )}
               />
             </button>
 
-            {open && (
-              <div className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[230px]">
-                <div className="rounded-xl border border-border bg-background p-1.5 shadow-xl shadow-black/10">
-                  {konularItems.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className={cn(
-                        "flex rounded-lg px-3 py-2.5 text-sm transition-colors",
-                        pathname === href
-                          ? "bg-primary/10 text-primary font-medium"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                      )}
-                    >
-                      {label}
-                    </Link>
+            {topicsOpen && (
+              <div
+                id="konular-menu"
+                className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[230px]"
+              >
+                <ul className="rounded-xl border border-border bg-background p-1.5 shadow-xl shadow-black/10">
+                  {topicLinks.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        aria-current={pathname === href ? "page" : undefined}
+                        className={cn(
+                          "flex rounded-lg px-3 py-2.5 text-sm transition-colors",
+                          pathname === href
+                            ? "bg-primary/10 text-primary font-medium"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        )}
+                      >
+                        {label}
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
           </div>
         </nav>
 
-        {/* Sağ taraf */}
-        <div className="flex items-center gap-2 shrink-0">
-          <ProgressSummary />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <ProgressSummary className="hidden sm:flex" />
           <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobil-menu"
+            aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+          >
+            {mobileOpen ? <X /> : <Menu />}
+          </Button>
         </div>
       </div>
+
+      {/* Mobil menü */}
+      {mobileOpen && (
+        <nav
+          id="mobil-menu"
+          aria-label="Mobil menü"
+          className="lg:hidden border-t border-border/60 bg-background max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+        >
+          <div className="container px-4 py-4 space-y-5">
+            <ProgressSummary className="flex sm:hidden" />
+            <MobileGroup title="Platform" links={platformLinks} pathname={pathname} />
+            <MobileGroup title="Konular" links={topicLinks} pathname={pathname} />
+          </div>
+        </nav>
+      )}
     </header>
+  );
+}
+
+function MobileGroup({
+  title,
+  links,
+  pathname,
+}: {
+  title: string;
+  links: { href: string; label: string }[];
+  pathname: string;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        {title}
+      </p>
+      <ul className="grid gap-0.5">
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={cn(linkClass(pathname === href), "block py-2.5 whitespace-normal")}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

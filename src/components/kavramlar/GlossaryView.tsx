@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Search, Tag, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { includesTr } from "@/lib/text";
 import type { GlossaryTerm } from "@/lib/schemas";
 
 interface GlossaryViewProps {
@@ -14,6 +15,21 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
   const [search, setSearch] = useState("");
   const [tagFilter, setTagFilter] = useState<string>("all");
   const [openTerm, setOpenTerm] = useState<string | null>(null);
+
+  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const termNames = useMemo(() => new Set(terms.map((t) => t.term)), [terms]);
+
+  // İlgili kavrama geç: filtreleri temizle, terimi aç ve görünür yap.
+  const goToTerm = (name: string) => {
+    setSearch("");
+    setTagFilter("all");
+    setOpenTerm(name);
+    requestAnimationFrame(() => {
+      const el = itemRefs.current[name];
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      el?.querySelector("button")?.focus({ preventScroll: true });
+    });
+  };
 
   const tags = useMemo(() => {
     const set = new Set<string>();
@@ -27,11 +43,8 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
       list = list.filter((t) => t.tags.includes(tagFilter));
     }
     if (search.trim()) {
-      const q = search.trim().toLowerCase();
       list = list.filter(
-        (t) =>
-          t.term.toLowerCase().includes(q) ||
-          t.definition.toLowerCase().includes(q)
+        (t) => includesTr(t.term, search) || includesTr(t.definition, search)
       );
     }
     return list;
@@ -44,6 +57,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"
+          aria-label="Kavramlarda ara"
           placeholder="Terim veya tanımda ara..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -62,6 +76,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
             <button
               key={tag}
               onClick={() => setTagFilter(tag)}
+              aria-pressed={tagFilter === tag}
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-all duration-200",
                 tagFilter === tag
@@ -76,7 +91,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
       )}
 
       {/* Sonuç sayısı */}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground" aria-live="polite">
         {filtered.length} kavram gösteriliyor
       </p>
 
@@ -93,6 +108,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
             return (
               <div
                 key={term.term}
+                ref={(el) => { itemRefs.current[term.term] = el; }}
                 className={cn(
                   "rounded-xl border border-border overflow-hidden transition-all duration-200",
                   isOpen && "border-violet-200 dark:border-violet-800 shadow-sm shadow-violet-100 dark:shadow-violet-950/50"
@@ -106,6 +122,7 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
                       : "bg-card hover:bg-muted/50"
                   )}
                   onClick={() => setOpenTerm(isOpen ? null : term.term)}
+                  aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className={cn(
@@ -137,14 +154,25 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
                     {term.related.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         <span className="text-xs text-muted-foreground">İlgili:</span>
-                        {term.related.map((r) => (
-                          <span
-                            key={r}
-                            className="rounded-full border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/20 px-2.5 py-0.5 text-xs text-violet-600 dark:text-violet-400"
-                          >
-                            {r}
-                          </span>
-                        ))}
+                        {term.related.map((r) =>
+                          termNames.has(r) ? (
+                            <button
+                              key={r}
+                              type="button"
+                              onClick={() => goToTerm(r)}
+                              className="rounded-full border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/20 px-2.5 py-0.5 text-xs text-violet-600 dark:text-violet-400 transition-colors hover:bg-violet-100 dark:hover:bg-violet-900/40"
+                            >
+                              {r}
+                            </button>
+                          ) : (
+                            <span
+                              key={r}
+                              className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+                            >
+                              {r}
+                            </span>
+                          )
+                        )}
                       </div>
                     )}
                   </div>
