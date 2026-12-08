@@ -248,7 +248,7 @@ export default function IsHayatiPage() {
       <SourceList sources={sources} />
 
       {/* Navigasyon */}
-      <div className="flex items-center justify-between pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
         <Button asChild variant="ghost" size="sm">
           <Link href="/konular/tarih">
             <ArrowLeft className="mr-1 h-4 w-4" /> Türkiye&apos;de Tarih

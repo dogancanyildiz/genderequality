@@ -33,10 +33,10 @@ Bir hata bulduysanız [GitHub Issues](../../issues) üzerinden bildirebilirsiniz
 1. Repoyu fork edin
 2. Yeni bir branch oluşturun: `git checkout -b ozellik/aciklama`
 3. Değişikliklerinizi yapın
-4. Build ve lint kontrolü yapın:
+4. Kontrolleri çalıştırın:
    ```bash
-   npm run build
-   npm run lint
+   npm run check      # lint + tip kontrolü + birim testleri
+   npm run test:e2e   # uçtan uca testler
    ```
 5. Commit atın: `git commit -m "feat: kısa açıklama"`
 6. Push edin: `git push origin ozellik/aciklama`

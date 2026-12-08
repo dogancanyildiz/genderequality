@@ -1,4 +1,4 @@
-import type { Flashcard, QuizQuestion, QuizSet, Scenario, GlossaryTerm } from "@/lib/schemas";
+import type { Flashcard, QuizSet, Scenario, GlossaryTerm } from "@/lib/schemas";
 
 export const demoFlashcards: Flashcard[] = [
   {

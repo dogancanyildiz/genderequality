@@ -23,7 +23,7 @@ Toplumsal cinsiyet eşitliği kavramlarını flashcard, quiz ve senaryo tabanlı
 | Stil | Tailwind CSS 3.4 |
 | State | Zustand 5 (localStorage persist) |
 | Validasyon | Zod 4 |
-| Bildirim | Sonner |
+| Test | Vitest + Playwright |
 | Tema | next-themes |
 | İkonlar | lucide-react |
 
@@ -42,18 +42,39 @@ Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
 ## Komutlar
 
 ```bash
-npm run dev      # Geliştirme sunucusu (hot reload)
-npm run build    # Production build
-npm run start    # Production sunucusu
-npm run lint     # ESLint kontrolü
+npm run dev        # Geliştirme sunucusu (hot reload)
+npm run build      # Statik site üretimi (out/ klasörü)
+npm run preview    # Üretilen out/ klasörünü yerelde sun
+npm run lint       # ESLint
+npm run typecheck  # TypeScript tip kontrolü
+npm test           # Birim testleri (Vitest)
+npm run test:e2e   # Uçtan uca testler (Playwright; siteyi kendisi derler)
+npm run check      # lint + typecheck + birim testleri
 ```
+
+Uçtan uca testleri ilk kez çalıştırmadan önce tarayıcıyı kurun:
+
+```bash
+npx playwright install chromium
+```
+
+## Yayın
+
+Site statik olarak üretilir (`output: "export"`) ve `main` dalına yapılan her
+push'ta GitHub Pages'e yayınlanır. Alt dizin ve tam adres derleme sırasında
+ortam değişkenleriyle verilir:
+
+| Değişken | Örnek | Açıklama |
+|---|---|---|
+| `NEXT_PUBLIC_BASE_PATH` | `/genderequality` | Sitenin yayınlandığı alt dizin (kök alan adı için boş) |
+| `NEXT_PUBLIC_SITE_URL` | `https://kullanici.github.io/genderequality` | Canonical ve paylaşım adresleri için tam adres |
 
 ## Proje Yapısı
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx                  # Root layout (ThemeProvider, Toaster)
+│   ├── layout.tsx                  # Root layout (ThemeProvider, metadata)
 │   └── (site)/
 │       ├── layout.tsx              # Site layout (Navbar + Footer)
 │       ├── page.tsx                # Ana sayfa
@@ -100,13 +121,12 @@ src/
 │   └── utils.ts                    # cn() ve yardımcı fonksiyonlar
 │
 └── store/
-    ├── useProgressStore.ts         # İlerleme takibi (Zustand + localStorage)
-    └── useSessionStore.ts          # Oturum durumu
+    └── useProgressStore.ts         # İlerleme takibi (Zustand + localStorage)
 ```
 
 ## İçerik Yapısı
 
-Tüm içerik `src/content/demoContent.ts` dosyasında düz TypeScript olarak tutulmaktadır. Zod şemaları ile doğrulanır.
+Tüm içerik `src/content/demoContent.ts` dosyasında düz TypeScript olarak tutulmaktadır. Derleme sırasında Zod şemalarıyla doğrulanır; `npm test` ayrıca id benzersizliğini, quiz cevaplarının geçerliliğini ve sözlükteki ilgili kavram bağlantılarını denetler.
 
 ### Mevcut İçerik
 
