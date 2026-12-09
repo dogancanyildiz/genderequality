@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { shuffle } from "@/lib/shuffle";
@@ -90,9 +90,9 @@ export function QuizView({ quizSet, onBackToMenu }: QuizViewProps) {
   const isCorrect = selected === current.correct;
 
   return (
-    <div className="space-y-5">
-      <div className="space-y-1.5">
-        <div className="flex justify-between text-xs text-muted-foreground">
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
           <span>
             Soru {index + 1} / {questions.length}
           </span>
@@ -104,12 +104,9 @@ export function QuizView({ quizSet, onBackToMenu }: QuizViewProps) {
           aria-valuemin={0}
           aria-valuemax={questions.length}
           aria-valuenow={answers.length}
-          className="h-2 w-full rounded-full bg-muted overflow-hidden"
+          className="h-px w-full bg-border"
         >
-          <div
-            className="h-full rounded-full bg-linear-to-r from-violet-500 to-purple-500 transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
+          <div className="h-px bg-brand transition-all duration-500" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
@@ -126,30 +123,19 @@ export function QuizView({ quizSet, onBackToMenu }: QuizViewProps) {
         {answered && (
           <div
             className={cn(
-              "rounded-xl border p-4 space-y-3 animate-fade-up",
-              isCorrect
-                ? "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30"
-                : "border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950/30"
+              "animate-fade-up space-y-4 border-l-2 py-1 pl-5",
+              isCorrect ? "border-positive" : "border-negative"
             )}
           >
-            <div className="flex gap-3">
-              {isCorrect ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" aria-hidden />
-              ) : (
-                <XCircle className="h-5 w-5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" aria-hidden />
-              )}
-              <div className="space-y-1">
-                <p className="text-sm font-semibold">{isCorrect ? "Doğru!" : "Yanlış"}</p>
-                <p className="text-sm leading-relaxed text-foreground/80">
-                  {current.explanation}
-                </p>
-              </div>
+            <div className="space-y-1.5">
+              <p className={cn("font-serif text-xl italic", isCorrect ? "text-positive" : "text-negative")}>
+                {isCorrect ? "Doğru!" : "Yanlış"}
+              </p>
+              <p className="leading-relaxed">{current.explanation}</p>
             </div>
-            <div className="flex justify-end">
-              <Button ref={nextButtonRef} onClick={handleNext} className="gap-2">
-                {isLast ? "Sonuçları gör" : "Sonraki soru"} <ArrowRight />
-              </Button>
-            </div>
+            <Button ref={nextButtonRef} onClick={handleNext}>
+              {isLast ? "Sonuçları gör" : "Sonraki soru"} <ArrowRight />
+            </Button>
           </div>
         )}
       </div>

@@ -1,8 +1,5 @@
-import { AlertCircle, Quote } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { Block, CardItem } from "@/content/topics";
-import { toneBadge, toneBorder, toneCycle, toneDot, toneText, toneTitle } from "./tones";
 
 const gridCols = {
   1: "",
@@ -10,15 +7,12 @@ const gridCols = {
   3: "sm:grid-cols-3",
 } as const;
 
-function BulletList({ items, dotClass }: { items: string[]; dotClass?: string }) {
+function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-1.5">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-          <span
-            aria-hidden
-            className={cn("mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full", dotClass ?? "bg-muted-foreground/50")}
-          />
+        <li key={item} className="grid grid-cols-[1rem_1fr] text-[0.95rem] leading-relaxed text-muted-foreground">
+          <span aria-hidden className="text-brand">–</span>
           {item}
         </li>
       ))}
@@ -26,77 +20,54 @@ function BulletList({ items, dotClass }: { items: string[]; dotClass?: string })
   );
 }
 
-function TopicCard({ item, variant }: { item: CardItem; variant: "default" | "accent" | "inline" }) {
-  const Icon = item.icon;
-  const tone = item.tone;
-
-  if (variant === "inline") {
-    return (
-      <Card>
-        <CardContent className="pt-4 flex gap-3">
-          {Icon && <Icon aria-hidden className={cn("h-5 w-5 shrink-0 mt-0.5", tone && toneText[tone])} />}
-          <div className="space-y-1">
-            <h3 className="text-sm font-medium">{item.title}</h3>
-            {item.body && <p className="text-sm text-muted-foreground">{item.body}</p>}
-            {item.list && <BulletList items={item.list} />}
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const accent = variant === "accent" && tone;
+function Entry({ item }: { item: CardItem }) {
   return (
-    <Card className={cn(accent && toneBorder[tone])}>
-      <CardHeader className="pb-2">
-        <div className="flex items-center gap-2">
-          {Icon && <Icon aria-hidden className={cn("h-5 w-5 shrink-0", tone && toneText[tone])} />}
-          <CardTitle className={cn("text-sm font-semibold leading-snug", accent && !Icon && toneTitle[tone], accent && "text-base")}>
-            <h3>{item.title}</h3>
-          </CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-2 text-sm text-muted-foreground">
-        {item.body && <p>{item.body}</p>}
-        {item.list && <BulletList items={item.list} dotClass={accent ? toneDot[tone] : undefined} />}
-      </CardContent>
-    </Card>
+    <div className="space-y-2 border-t border-rule pt-4">
+      <h3 className="font-serif text-xl leading-snug">{item.title}</h3>
+      {item.body && <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{item.body}</p>}
+      {item.list && <BulletList items={item.list} />}
+    </div>
   );
 }
 
 export function TopicBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "cards":
+      if (block.variant === "inline" || block.columns === 1) {
+        return (
+          <div className="border-t border-border">
+            {block.items.map((item) => (
+              <div key={item.title} className="grid gap-x-6 gap-y-1 border-b border-border py-4 sm:grid-cols-[14rem_1fr]">
+                <h3 className="font-medium leading-snug">{item.title}</h3>
+                <div className="space-y-2">
+                  {item.body && <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{item.body}</p>}
+                  {item.list && <BulletList items={item.list} />}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      }
       return (
-        <div className={cn("grid gap-4", gridCols[block.columns])}>
+        <div className={cn("grid gap-x-8 gap-y-8", gridCols[block.columns])}>
           {block.items.map((item) => (
-            <TopicCard key={item.title} item={item} variant={block.variant ?? "default"} />
+            <Entry key={item.title} item={item} />
           ))}
         </div>
       );
 
     case "steps":
       return (
-        <ol className="space-y-3">
+        <ol className="border-t border-border">
           {block.items.map((item, i) => (
-            <li key={item.title}>
-              <Card>
-                <CardContent className="pt-4 flex gap-3">
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold text-sm",
-                      toneBadge[toneCycle[i % toneCycle.length]]
-                    )}
-                  >
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-medium text-sm">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.body}</p>
-                  </div>
-                </CardContent>
-              </Card>
+            <li key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-border py-4">
+              <span aria-hidden className="font-serif text-xl tabular-nums text-brand">
+                {i + 1}
+              </span>
+              <div className="space-y-1">
+                <h3 className="font-medium leading-snug">{item.title}</h3>
+                <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{item.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -104,11 +75,11 @@ export function TopicBlock({ block }: { block: Block }) {
 
     case "milestones":
       return (
-        <dl className="space-y-3">
+        <dl className="border-t border-border">
           {block.items.map((item) => (
-            <div key={item.label} className="flex flex-col gap-1 rounded-lg border p-4 sm:flex-row sm:gap-4">
-              <dt className={cn("text-2xl font-bold shrink-0 sm:w-28", toneText[item.tone])}>{item.label}</dt>
-              <dd className="text-sm text-muted-foreground sm:pt-1">{item.body}</dd>
+            <div key={item.label} className="grid gap-x-6 gap-y-1 border-b border-border py-4 sm:grid-cols-[8rem_1fr]">
+              <dt className="font-serif text-2xl leading-tight">{item.label}</dt>
+              <dd className="text-[0.95rem] leading-relaxed text-muted-foreground sm:pt-1">{item.body}</dd>
             </div>
           ))}
         </dl>
@@ -116,28 +87,14 @@ export function TopicBlock({ block }: { block: Block }) {
 
     case "timeline":
       return (
-        <ol className="relative">
-          <span aria-hidden className="absolute left-[27px] top-4 bottom-4 w-0.5 bg-border" />
+        <ol className="border-t border-rule">
           {block.items.map((item) => (
-            <li key={item.year} className="relative flex gap-4 py-3">
-              <span
-                className={cn(
-                  "z-10 flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                  toneBadge[item.tone]
-                )}
-              >
-                {item.year}
-              </span>
-              <Card className="flex-1">
-                <CardHeader className="py-3 px-4">
-                  <CardTitle className="text-sm font-semibold leading-snug">
-                    <h3>{item.title}</h3>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="py-0 pb-3 px-4">
-                  <p className="text-sm text-muted-foreground">{item.body}</p>
-                </CardContent>
-              </Card>
+            <li key={item.year} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-b border-border py-5 sm:grid-cols-[7rem_1fr]">
+              <span className="font-serif text-2xl leading-tight tabular-nums text-brand sm:text-3xl">{item.year}</span>
+              <div className="space-y-1">
+                <h3 className="font-medium leading-snug">{item.title}</h3>
+                <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{item.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -145,50 +102,35 @@ export function TopicBlock({ block }: { block: Block }) {
 
     case "quote":
       return (
-        <figure className="rounded-lg border bg-muted/40 p-6">
-          <div className="flex gap-3">
-            <Quote aria-hidden className="h-6 w-6 text-muted-foreground shrink-0 mt-1" />
-            <div className="space-y-2">
-              <blockquote className="text-base italic leading-relaxed">{block.text}</blockquote>
-              {block.attribution && (
-                <figcaption className="text-sm font-semibold text-muted-foreground">
-                  — {block.attribution}
-                </figcaption>
-              )}
-              {block.note && <p className="text-sm text-muted-foreground">{block.note}</p>}
-            </div>
-          </div>
+        <figure className="space-y-3 border-l-2 border-brand py-1 pl-6">
+          <blockquote className="font-serif text-2xl italic leading-snug">{block.text}</blockquote>
+          {block.attribution && (
+            <figcaption className="text-sm font-medium">— {block.attribution}</figcaption>
+          )}
+          {block.note && <p className="text-sm leading-relaxed text-muted-foreground">{block.note}</p>}
         </figure>
       );
 
     case "callout":
-      if (block.variant === "highlight") {
-        return (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30">
-            <div className="flex gap-2">
-              <AlertCircle aria-hidden className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <div className="space-y-1 text-sm text-amber-900 dark:text-amber-200">
-                {block.title && <p className="font-medium">{block.title}</p>}
-                <p>{block.body}</p>
-              </div>
-            </div>
-          </div>
-        );
-      }
       return (
-        <div className={cn("rounded-lg border p-4 text-sm space-y-2", block.variant === "muted" && "bg-muted/40")}>
+        <div
+          className={cn(
+            "space-y-1.5 text-[0.95rem] leading-relaxed",
+            block.variant === "highlight" ? "border-l-2 border-brand bg-brand-soft p-5" : "border border-border p-5"
+          )}
+        >
           {block.title && <p className="font-medium">{block.title}</p>}
-          <p className="text-muted-foreground">{block.body}</p>
+          <p className={cn(block.variant !== "highlight" && "text-muted-foreground")}>{block.body}</p>
         </div>
       );
 
     case "figures":
       return (
-        <dl className="grid gap-3 sm:grid-cols-3">
+        <dl className="grid gap-x-8 gap-y-6 border-y border-rule py-6 sm:grid-cols-3">
           {block.items.map((f) => (
-            <div key={f.value} className="flex flex-col gap-1.5 rounded-lg border p-4">
-              <dt className="order-2 text-sm text-muted-foreground">{f.label}</dt>
-              <dd className="order-1 text-2xl font-bold tracking-tight text-primary tabular-nums">{f.value}</dd>
+            <div key={f.value} className="flex flex-col gap-1.5">
+              <dt className="order-2 text-sm leading-snug">{f.label}</dt>
+              <dd className="order-1 font-serif text-4xl leading-none tabular-nums text-brand">{f.value}</dd>
               <dd className="order-3 text-xs text-muted-foreground">{f.source}</dd>
             </div>
           ))}

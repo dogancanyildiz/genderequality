@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
-import { ExternalLink, Globe, MapPin, FileText } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = {
   title: "Kaynaklar",
@@ -62,67 +62,46 @@ const RAPORLAR = [
   },
 ];
 
-function SourceCard({ title, description, url }: { title: string; description: string; url: string }) {
+function Section({ title, items }: { title: string; items: typeof ULUSLARARASI }) {
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-start gap-3 rounded-xl border border-border p-4 transition-all duration-200 hover:border-violet-300 hover:bg-violet-50 hover:shadow-md hover:shadow-violet-100 dark:hover:border-violet-700 dark:hover:bg-violet-950/20"
-    >
-      <div className="flex-1 space-y-1">
-        <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{title}</p>
-        <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
-      </div>
-      <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0 mt-0.5 transition-colors" />
-    </a>
-  );
-}
-
-function Section({ icon: Icon, title, color, items }: {
-  icon: React.ElementType;
-  title: string;
-  color: string;
-  items: typeof ULUSLARARASI;
-}) {
-  return (
-    <section className="space-y-3">
-      <div className="flex items-center gap-2.5">
-        <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${color}`}>
-          <Icon className="h-4 w-4 text-white" />
-        </div>
-        <h2 className="text-base font-semibold">{title}</h2>
-      </div>
-      <div className="space-y-2.5">
+    <section className="space-y-2">
+      <h2 className="text-2xl">{title}</h2>
+      <ul className="border-t border-rule">
         {items.map((item) => (
-          <SourceCard key={item.url} {...item} />
+          <li key={item.url} className="border-b border-border">
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid grid-cols-[1fr_auto] gap-x-4 py-4 transition-colors hover:bg-card sm:px-2"
+            >
+              <span className="space-y-1">
+                <span className="block font-medium group-hover:text-brand">{item.title}</span>
+                <span className="block text-sm leading-relaxed text-muted-foreground">{item.description}</span>
+                <span className="block text-xs text-muted-foreground">{new URL(item.url).hostname.replace(/^www\./, "")}</span>
+              </span>
+              <span aria-hidden className="text-muted-foreground group-hover:text-brand">↗</span>
+              <span className="sr-only">(yeni sekmede açılır)</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
 
 export default function KaynaklarPage() {
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-10 space-y-8">
-      {/* Başlık */}
-      <div className="hero-gradient rounded-2xl p-6 space-y-2 border border-violet-100 dark:border-violet-900">
-        <div className="flex items-center gap-2 text-violet-600 dark:text-violet-400">
-          <FileText className="h-5 w-5" />
-          <span className="text-sm font-semibold uppercase tracking-wider">Kaynaklar</span>
-        </div>
-        <h1 className="text-2xl font-bold">Kaynaklar</h1>
-        <p className="text-sm text-muted-foreground max-w-lg">
-          Uluslararası ve ulusal kurumların resmi sayfaları ile raporlara kısa giriş. Daha güncel bilgi için ilgili siteleri ziyaret edin.
+    <div className="container max-w-3xl space-y-12 py-12">
+      <PageHeader kicker="Kaynaklar" title="Daha fazlası için">
+        <p>
+          Uluslararası ve ulusal kurumların resmî sayfaları ile raporlar. Güncel veriler için
+          ilgili siteleri ziyaret edin.
         </p>
-      </div>
-
-      {/* Kaynaklar */}
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-8">
-        <Section icon={Globe} title="Uluslararası Kurumlar" color="bg-linear-to-br from-blue-500 to-cyan-500" items={ULUSLARARASI} />
-        <Section icon={MapPin} title="Türkiye" color="bg-linear-to-br from-red-500 to-orange-500" items={TURKIYE} />
-        <Section icon={FileText} title="Raporlar ve Rehberler" color="bg-linear-to-br from-violet-500 to-purple-500" items={RAPORLAR} />
-      </div>
+      </PageHeader>
+      <Section title="Uluslararası kurumlar" items={ULUSLARARASI} />
+      <Section title="Türkiye" items={TURKIYE} />
+      <Section title="Raporlar ve rehberler" items={RAPORLAR} />
     </div>
   );
 }

@@ -20,7 +20,7 @@ Toplumsal cinsiyet eşitliği kavramlarını flashcard, quiz ve senaryo tabanlı
 | Framework | Next.js 16 (App Router, statik export) |
 | Dil | TypeScript 5 |
 | UI | React 19 + shadcn/ui + Radix UI |
-| Stil | Tailwind CSS 4 |
+| Stil | Tailwind CSS 4, Newsreader + IBM Plex Sans (yerel fontlar) |
 | State | Zustand 5 (localStorage persist) |
 | Validasyon | Zod 4 |
 | Test | Vitest + Playwright |

@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
-import { Input } from "@/components/ui/input";
-import { Search, Tag, ChevronDown } from "lucide-react";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { includesTr } from "@/lib/text";
 import type { GlossaryTerm } from "@/lib/schemas";
@@ -51,37 +50,32 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
   }, [terms, tagFilter, search]);
 
   return (
-    <div className="space-y-5">
-      {/* Arama */}
+    <div className="space-y-6">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
+        <Search aria-hidden className="absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <input
           type="search"
           aria-label="Kavramlarda ara"
-          placeholder="Terim veya tanımda ara..."
+          placeholder="Terim veya tanımda ara…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-9 rounded-xl border-border focus-visible:ring-primary"
+          className="w-full border-b border-rule bg-transparent py-3 pl-7 text-lg outline-none placeholder:text-muted-foreground focus-visible:border-brand focus-visible:outline-none"
         />
       </div>
 
-      {/* Etiket filtreleri */}
       {tags.length > 1 && (
-        <div className="flex flex-wrap gap-2 items-center">
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mr-1">
-            <Tag className="h-3.5 w-3.5" />
-            <span>Filtre:</span>
-          </div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Etiket">
           {tags.map((tag) => (
             <button
               key={tag}
+              type="button"
               onClick={() => setTagFilter(tag)}
               aria-pressed={tagFilter === tag}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-all duration-200",
+                "border-b py-1 text-sm transition-colors",
                 tagFilter === tag
-                  ? "bg-primary text-primary-foreground shadow-xs shadow-primary/20"
-                  : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  ? "border-brand font-medium text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {tag === "all" ? "Tümü" : tag}
@@ -90,85 +84,60 @@ export function GlossaryView({ terms }: GlossaryViewProps) {
         </div>
       )}
 
-      {/* Sonuç sayısı */}
-      <p className="text-xs text-muted-foreground" aria-live="polite">
+      <p className="text-xs tabular-nums text-muted-foreground" aria-live="polite">
         {filtered.length} kavram gösteriliyor
       </p>
 
-      {/* Terimler */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 py-12 text-center">
-          <Search className="h-8 w-8 text-muted-foreground/40" />
-          <p className="text-muted-foreground">Eşleşen kavram bulunamadı.</p>
-        </div>
+        <p className="border-t border-border py-12 text-center text-muted-foreground">
+          Eşleşen kavram bulunamadı.
+        </p>
       ) : (
-        <div className="space-y-2">
+        <div className="border-t border-border">
           {filtered.map((term) => {
             const isOpen = openTerm === term.term;
             return (
               <div
                 key={term.term}
-                ref={(el) => { itemRefs.current[term.term] = el; }}
-                className={cn(
-                  "rounded-xl border border-border overflow-hidden transition-all duration-200",
-                  isOpen && "border-violet-200 dark:border-violet-800 shadow-xs shadow-violet-100 dark:shadow-violet-950/50"
-                )}
+                ref={(el) => {
+                  itemRefs.current[term.term] = el;
+                }}
+                className="border-b border-border"
               >
                 <button
-                  className={cn(
-                    "w-full flex items-center justify-between gap-3 p-4 text-left transition-colors",
-                    isOpen
-                      ? "bg-violet-50 dark:bg-violet-950/20"
-                      : "bg-card hover:bg-muted/50"
-                  )}
+                  type="button"
+                  className="group flex w-full items-baseline justify-between gap-4 py-4 text-left sm:px-2"
                   onClick={() => setOpenTerm(isOpen ? null : term.term)}
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span className={cn(
-                      "flex h-2 w-2 rounded-full shrink-0",
-                      isOpen ? "bg-violet-500" : "bg-muted-foreground/30"
-                    )} />
-                    <span className="font-medium text-sm">{term.term}</span>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {term.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground hidden sm:inline-block"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    <ChevronDown className={cn(
-                      "h-4 w-4 text-muted-foreground transition-transform duration-200",
-                      isOpen && "rotate-180"
-                    )} />
-                  </div>
+                  <span
+                    className={cn(
+                      "font-serif text-xl leading-snug transition-colors group-hover:text-brand",
+                      isOpen && "text-brand"
+                    )}
+                  >
+                    {term.term}
+                  </span>
+                  <span className="flex shrink-0 items-baseline gap-3">
+                    <span className="hidden text-xs text-muted-foreground sm:inline">{term.tags.join(" · ")}</span>
+                    <span aria-hidden className="w-3 text-center font-serif text-lg text-muted-foreground">
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </span>
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-4 pt-2 space-y-2.5 bg-card">
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {term.definition}
-                    </p>
+                  <div className="space-y-3 pb-5 sm:px-2">
+                    <p className="max-w-prose leading-relaxed">{term.definition}</p>
                     {term.related.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        <span className="text-xs text-muted-foreground">İlgili:</span>
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                        <span className="text-muted-foreground">İlgili:</span>
                         {term.related.map((r) =>
                           termNames.has(r) ? (
-                            <button
-                              key={r}
-                              type="button"
-                              onClick={() => goToTerm(r)}
-                              className="rounded-full border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/20 px-2.5 py-0.5 text-xs text-violet-600 dark:text-violet-400 transition-colors hover:bg-violet-100 dark:hover:bg-violet-900/40"
-                            >
+                            <button key={r} type="button" onClick={() => goToTerm(r)} className="link-ink">
                               {r}
                             </button>
                           ) : (
-                            <span
-                              key={r}
-                              className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
-                            >
+                            <span key={r} className="text-muted-foreground">
                               {r}
                             </span>
                           )

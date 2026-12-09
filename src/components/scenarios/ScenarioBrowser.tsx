@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BookMarked, CheckCircle2, ChevronLeft, ChevronRight, Circle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { countValid, useProgressStore } from "@/store/useProgressStore";
 import type { Scenario } from "@/lib/schemas";
 import { ScenarioCard } from "./ScenarioCard";
@@ -15,79 +15,79 @@ export function ScenarioBrowser({ scenarios }: { scenarios: Scenario[] }) {
   const selected = scenarios.find((s) => s.id === selectedId) ?? null;
   const completedCount = countValid(completedIds, scenarios.map((s) => s.id));
 
-  return (
-    <div className="container mx-auto max-w-2xl px-4 py-10 space-y-8">
-      <div className="hero-gradient rounded-2xl p-6 space-y-2 border border-violet-100 dark:border-violet-900">
-        <div className="flex items-center gap-2 text-violet-700 dark:text-violet-400">
-          <BookMarked className="h-5 w-5" aria-hidden />
-          <span className="text-sm font-semibold uppercase tracking-wider">Senaryolar</span>
+  if (selected) {
+    return (
+      <div className="container max-w-3xl space-y-10 py-12">
+        <div className="space-y-6">
+          <button
+            type="button"
+            onClick={() => setSelectedId(null)}
+            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden /> Listeye dön
+          </button>
+          <PageHeader kicker={`Senaryo · ${selected.tags.join(", ")}`} title={selected.title} />
         </div>
-        <h1 className="text-2xl font-bold">
-          {selected ? selected.title : "Bir Senaryo Seçin"}
-        </h1>
-        <p className="text-sm text-muted-foreground max-w-lg">
-          Günlük hayatta veya iş ortamında karşılaşılabilecek durumlar. Bir seçenek işaretleyin ve sonucunu keşfedin.
-        </p>
-        {!selected && (
-          <p className="text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">{completedCount}</span> / {scenarios.length} senaryo tamamlandı
-          </p>
-        )}
+        <ScenarioCard
+          key={selected.id}
+          scenario={selected}
+          onDecide={() => markScenarioCompleted(selected.id)}
+          onBack={() => setSelectedId(null)}
+        />
       </div>
+    );
+  }
 
-      <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
-        {selected ? (
-          <div className="p-6 space-y-5">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setSelectedId(null)}
-              className="gap-1 -ml-1 text-muted-foreground hover:text-foreground"
-            >
-              <ChevronLeft /> Listeye dön
-            </Button>
-            <ScenarioCard
-              key={selected.id}
-              scenario={selected}
-              onDecide={() => markScenarioCompleted(selected.id)}
-              onBack={() => setSelectedId(null)}
-            />
-          </div>
-        ) : (
-          <ul className="divide-y divide-border">
-            {scenarios.map((s) => {
-              const done = completedIds.includes(s.id);
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(s.id)}
-                    className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-muted/50"
-                  >
-                    <span className="flex items-center gap-3">
-                      {done ? (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden />
-                      ) : (
-                        <Circle className="h-4 w-4 text-muted-foreground/40 shrink-0" aria-hidden />
-                      )}
-                      <span className="text-sm font-medium">{s.title}</span>
-                      {done && <span className="sr-only">(tamamlandı)</span>}
+  return (
+    <div className="container max-w-3xl space-y-10 py-12">
+      <PageHeader kicker={`Senaryolar · ${scenarios.length} durum`} title="Siz olsanız ne yapardınız?">
+        <p>
+          Günlük hayatta veya iş ortamında karşılaşılabilecek durumlar. Bir seçenek işaretleyin,
+          sonucunu ve nedenini okuyun.
+        </p>
+        <p className="text-sm tabular-nums">
+          {completedCount} / {scenarios.length} senaryo tamamlandı
+        </p>
+      </PageHeader>
+
+      <ol className="border-t border-border">
+        {scenarios.map((s, i) => {
+          const done = completedIds.includes(s.id);
+          return (
+            <li key={s.id} className="border-b border-border">
+              <button
+                type="button"
+                onClick={() => setSelectedId(s.id)}
+                className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-3 py-4 text-left transition-colors hover:bg-card sm:px-2"
+              >
+                <span aria-hidden className="font-serif text-sm tabular-nums text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="space-y-0.5">
+                  <span className="block font-serif text-xl leading-snug group-hover:text-brand">{s.title}</span>
+                  <span aria-hidden className="block text-xs text-muted-foreground">
+                    {s.tags.join(" · ")}
+                  </span>
+                </span>
+                <span className="flex items-center gap-1.5 self-center text-xs">
+                  {done ? (
+                    <span className="flex items-center gap-1 font-medium text-positive">
+                      <Check className="h-3.5 w-3.5" aria-hidden />
+                      <span aria-hidden>Tamamlandı</span>
+                      <span className="sr-only">(tamamlandı)</span>
                     </span>
-                    <span className="flex items-center gap-2 shrink-0">
-                      {s.tags.map((tag) => (
-                        <span key={tag} className="hidden sm:inline-block rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-                          {tag}
-                        </span>
-                      ))}
-                      <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+                  ) : (
+                    <ArrowRight
+                      aria-hidden
+                      className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-brand"
+                    />
+                  )}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

@@ -12,10 +12,11 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const linkClass = (active: boolean) =>
   cn(
-    "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+    "relative py-1 text-sm whitespace-nowrap transition-colors",
+    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-brand after:transition-transform after:duration-200",
     active
-      ? "bg-primary/10 text-primary"
-      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+      ? "text-foreground font-medium after:scale-x-100"
+      : "text-muted-foreground hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
   );
 
 export function Navbar({ content }: { content: ContentIds }) {
@@ -54,18 +55,16 @@ export function Navbar({ content }: { content: ContentIds }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-rule bg-background">
       <ProgressHydrator />
-      <div className="container flex h-14 items-center justify-between gap-4 px-4">
-        <Link
-          href="/"
-          className="font-bold tracking-tight gradient-text shrink-0 text-base"
-        >
+      <div className="container flex h-14 items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-baseline gap-2 font-serif text-lg font-semibold tracking-tight">
+          <span aria-hidden className="text-brand">=</span>
           Cinsiyet Eşitliği
         </Link>
 
         {/* Masaüstü menü */}
-        <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-0.5">
+        <nav aria-label="Ana menü" className="hidden lg:flex items-center gap-6">
           {platformLinks.map(({ href, label }) => (
             <Link
               key={href}
@@ -89,43 +88,38 @@ export function Navbar({ content }: { content: ContentIds }) {
               Konular
               <ChevronDown
                 aria-hidden
-                className={cn(
-                  "h-3.5 w-3.5 transition-transform duration-200",
-                  topicsOpen && "rotate-180"
-                )}
+                className={cn("h-3.5 w-3.5 transition-transform duration-200", topicsOpen && "rotate-180")}
               />
             </button>
 
             {topicsOpen && (
-              <div
-                id="konular-menu"
-                className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[230px]"
-              >
-                <ul className="rounded-xl border border-border bg-background p-1.5 shadow-xl shadow-black/10">
-                  {topicLinks.map(({ href, label }) => (
-                    <li key={href}>
+              <div id="konular-menu" className="absolute right-0 top-[calc(100%+14px)] z-50 w-72">
+                <ol className="border border-rule bg-background">
+                  {topicLinks.map(({ href, label }, i) => (
+                    <li key={href} className="border-b border-border last:border-b-0">
                       <Link
                         href={href}
                         aria-current={pathname === href ? "page" : undefined}
                         className={cn(
-                          "flex rounded-lg px-3 py-2.5 text-sm transition-colors",
-                          pathname === href
-                            ? "bg-primary/10 text-primary font-medium"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                          "flex items-baseline gap-3 px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background",
+                          pathname === href && "font-medium"
                         )}
                       >
+                        <span aria-hidden className="font-serif text-xs tabular-nums opacity-60">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                         {label}
                       </Link>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
             )}
           </div>
         </nav>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <ProgressSummary content={content} className="hidden sm:flex" />
+        <div className="flex items-center gap-3 shrink-0">
+          <ProgressSummary content={content} className="hidden md:flex" />
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -146,12 +140,12 @@ export function Navbar({ content }: { content: ContentIds }) {
         <nav
           id="mobil-menu"
           aria-label="Mobil menü"
-          className="lg:hidden border-t border-border/60 bg-background max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+          className="lg:hidden border-t border-border bg-background max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
         >
-          <div className="container px-4 py-4 space-y-5">
-            <ProgressSummary content={content} className="flex sm:hidden" />
+          <div className="container py-6 space-y-8">
             <MobileGroup title="Platform" links={platformLinks} pathname={pathname} />
             <MobileGroup title="Konular" links={topicLinks} pathname={pathname} />
+            <ProgressSummary content={content} className="flex flex-wrap md:hidden border-t border-border pt-4" />
           </div>
         </nav>
       )}
@@ -169,17 +163,18 @@ function MobileGroup({
   pathname: string;
 }) {
   return (
-    <div className="space-y-1.5">
-      <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        {title}
-      </p>
-      <ul className="grid gap-0.5">
+    <div className="space-y-2">
+      <p className="kicker">{title}</p>
+      <ul>
         {links.map(({ href, label }) => (
-          <li key={href}>
+          <li key={href} className="border-b border-border">
             <Link
               href={href}
               aria-current={pathname === href ? "page" : undefined}
-              className={cn(linkClass(pathname === href), "block py-2.5 whitespace-normal")}
+              className={cn(
+                "block py-3 font-serif text-xl",
+                pathname === href ? "text-brand" : "text-foreground"
+              )}
             >
               {label}
             </Link>

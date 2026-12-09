@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { topicHref, topicIndex } from "@/content/topicIndex";
 import type { Topic } from "@/content/topics";
 import { SourceList } from "./SourceList";
@@ -24,16 +23,13 @@ function PracticeLinks({ practice }: { practice: Topic["practice"] }) {
   if (links.length === 0) return null;
 
   return (
-    <section aria-labelledby="pekistir-baslik" className="rounded-lg border p-5 space-y-3">
-      <h2 id="pekistir-baslik" className="font-medium">
+    <section aria-labelledby="pekistir-baslik" className="space-y-4 border-y border-rule py-8">
+      <h2 id="pekistir-baslik" className="text-2xl">
         Öğrendiklerinizi pekiştirin
       </h2>
-      <p className="text-sm text-muted-foreground">
-        Bu konuyla ilgili alıştırmalarla bilginizi test edin.
-      </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {links.map((link, i) => (
-          <Button key={link.href} asChild variant={i === 0 ? "secondary" : "outline"} size="sm">
+          <Button key={link.href} asChild variant={i === 0 ? "default" : "outline"}>
             <Link href={link.href}>{link.label}</Link>
           </Button>
         ))}
@@ -44,55 +40,44 @@ function PracticeLinks({ practice }: { practice: Topic["practice"] }) {
 
 export function TopicPage({ topic }: { topic: Topic }) {
   const index = topicIndex.findIndex((t) => t.slug === topic.slug);
-  const current = topicIndex[index];
   const prev = topicIndex[(index - 1 + topicIndex.length) % topicIndex.length];
   const next = topicIndex[(index + 1) % topicIndex.length];
 
   return (
-    <article className="container mx-auto max-w-3xl space-y-10 px-4 py-12">
-      <nav aria-label="Sayfa yolu" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground">
-          Anasayfa
-        </Link>
-        <span aria-hidden>/</span>
-        <span className="text-foreground" aria-current="page">
-          {current.label}
-        </span>
-      </nav>
-
-      <header className="space-y-3">
-        <Badge variant="secondary">{topic.badge}</Badge>
-        <h1 className="text-3xl font-bold tracking-tight">{topic.title}</h1>
-        <p className="text-lg text-muted-foreground">{topic.lead}</p>
-      </header>
+    <article className="container max-w-3xl space-y-12 py-12">
+      <PageHeader
+        kicker={`Konu ${String(index + 1).padStart(2, "0")} / ${String(topicIndex.length).padStart(2, "0")} · ${topic.badge}`}
+        title={topic.title}
+      >
+        <p>{topic.lead}</p>
+      </PageHeader>
 
       {topic.sections.map((section, i) => (
-        <div key={section.heading ?? i} className="space-y-10">
-          {section.heading && <Separator />}
-          <section className="space-y-4">
-            {section.heading && <h2 className="text-xl font-semibold">{section.heading}</h2>}
-            {section.intro && <p className="text-sm text-muted-foreground">{section.intro}</p>}
-            {section.blocks.map((block, j) => (
-              <TopicBlock key={j} block={block} />
-            ))}
-          </section>
-        </div>
+        <section key={section.heading ?? i} className="space-y-5">
+          {section.heading && <h2 className="text-2xl sm:text-3xl">{section.heading}</h2>}
+          {section.intro && <p className="leading-relaxed text-muted-foreground">{section.intro}</p>}
+          {section.blocks.map((block, j) => (
+            <TopicBlock key={j} block={block} />
+          ))}
+        </section>
       ))}
 
       <PracticeLinks practice={topic.practice} />
       <SourceList sources={topic.sources} />
 
-      <nav aria-label="Konular arasında gezin" className="flex flex-wrap items-center justify-between gap-2 pt-4">
-        <Button asChild variant="ghost" size="sm" className="h-auto min-h-8 whitespace-normal py-1.5 text-left">
-          <Link href={topicHref(prev.slug)} rel="prev">
-            <ArrowLeft /> {prev.label}
-          </Link>
-        </Button>
-        <Button asChild variant="ghost" size="sm" className="ml-auto h-auto min-h-8 whitespace-normal py-1.5 text-right">
-          <Link href={topicHref(next.slug)} rel="next">
-            {next.label} <ArrowRight />
-          </Link>
-        </Button>
+      <nav aria-label="Konular arasında gezin" className="grid gap-6 border-t border-rule pt-6 sm:grid-cols-2">
+        <Link href={topicHref(prev.slug)} rel="prev" className="group space-y-1">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Önceki konu
+          </span>
+          <span className="block font-serif text-xl leading-snug group-hover:text-brand">{prev.label}</span>
+        </Link>
+        <Link href={topicHref(next.slug)} rel="next" className="group space-y-1 sm:text-right">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground sm:justify-end">
+            Sonraki konu <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </span>
+          <span className="block font-serif text-xl leading-snug group-hover:text-brand">{next.label}</span>
+        </Link>
       </nav>
     </article>
   );

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, HelpCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useSearchParam } from "@/lib/hooks";
 import type { QuizSet } from "@/lib/schemas";
 import { QuizSetList } from "./QuizSetList";
@@ -17,45 +17,34 @@ export function QuizBrowser({ sets }: { sets: QuizSet[] }) {
   const selectedSet = sets.find((s) => s.id === selectedId) ?? null;
 
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-10 space-y-8">
-      <div className="hero-gradient rounded-2xl p-6 space-y-2 border border-violet-100 dark:border-violet-900">
-        <div className="flex items-center gap-2 text-violet-700 dark:text-violet-400">
-          <HelpCircle className="h-5 w-5" aria-hidden />
-          <span className="text-sm font-semibold uppercase tracking-wider">Quiz</span>
-        </div>
-        <h1 className="text-2xl font-bold">
-          {selectedSet ? selectedSet.title : "Bir Quiz Seçin"}
-        </h1>
-        <p className="text-sm text-muted-foreground max-w-lg">
-          {selectedSet
-            ? `${selectedSet.questions.length} soru · Her cevaptan sonra açıklamayı okuyup kendi hızınızda ilerleyin.`
-            : "Sorular “doğru mu, yanlış mı?” veya çoktan seçmeli. En iyi skorunuz bu cihazda saklanır."}
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
-        {selectedSet ? (
-          <div className="p-6 space-y-5">
-            <Button
-              variant="ghost"
-              size="sm"
+    <div className="container max-w-3xl space-y-10 py-12">
+      {selectedSet ? (
+        <>
+          <div className="space-y-6">
+            <button
+              type="button"
               onClick={() => setSelectedId(null)}
-              className="gap-1 -ml-1 text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ChevronLeft /> Listeye dön
-            </Button>
-            <QuizView
-              key={selectedSet.id}
-              quizSet={selectedSet}
-              onBackToMenu={() => setSelectedId(null)}
-            />
+              <ArrowLeft className="h-4 w-4" aria-hidden /> Listeye dön
+            </button>
+            <PageHeader kicker={`Quiz · ${selectedSet.questions.length} soru`} title={selectedSet.title}>
+              <p>Her cevaptan sonra açıklamayı okuyup kendi hızınızda ilerleyin.</p>
+            </PageHeader>
           </div>
-        ) : (
-          <div className="p-6">
-            <QuizSetList sets={sets} onSelect={(set) => setSelectedId(set.id)} />
-          </div>
-        )}
-      </div>
+          <QuizView key={selectedSet.id} quizSet={selectedSet} onBackToMenu={() => setSelectedId(null)} />
+        </>
+      ) : (
+        <>
+          <PageHeader kicker={`Quiz · ${sets.length} set`} title="Bir quiz seçin">
+            <p>
+              Sorular “doğru mu, yanlış mı?” veya çoktan seçmeli. En iyi skorunuz bu cihazda
+              saklanır.
+            </p>
+          </PageHeader>
+          <QuizSetList sets={sets} onSelect={(set) => setSelectedId(set.id)} />
+        </>
+      )}
     </div>
   );
 }

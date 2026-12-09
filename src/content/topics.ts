@@ -1,47 +1,20 @@
-import {
-  BarChart2,
-  BookOpen,
-  Briefcase,
-  Dna,
-  Globe,
-  GraduationCap,
-  HardHat,
-  HeartCrack,
-  HeartHandshake,
-  History,
-  Home,
-  Lightbulb,
-  Megaphone,
-  MessageSquare,
-  Scale,
-  ShieldAlert,
-  TrendingDown,
-  TrendingUp,
-  Users,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
 import type { TopicSlug } from "./topicIndex";
 
-export type Tone = "purple" | "blue" | "amber" | "rose" | "green" | "orange" | "teal";
-
 export interface CardItem {
-  icon?: LucideIcon;
-  tone?: Tone;
   title: string;
   body?: string;
   list?: string[];
 }
 
 export type Block =
-  /** Kart ızgarası. `accent`: renkli kenarlık ve başlık; `inline`: ikon solda, tek sütun. */
+  /** Başlıklı maddeler. `accent`: karşılaştırma sütunları; `inline`: tek sütun liste. */
   | { type: "cards"; columns: 1 | 2 | 3; variant?: "default" | "accent" | "inline"; items: CardItem[] }
   /** Numaralı maddeler */
   | { type: "steps"; items: { title: string; body: string }[] }
   /** Büyük etiketli dönüm noktaları (ör. "1950'ler") */
-  | { type: "milestones"; items: { label: string; body: string; tone: Tone }[] }
-  /** Yıl balonlu dikey zaman çizelgesi */
-  | { type: "timeline"; items: { year: string; title: string; body: string; tone: Tone }[] }
+  | { type: "milestones"; items: { label: string; body: string }[] }
+  /** Yıl sütunlu zaman çizelgesi */
+  | { type: "timeline"; items: { year: string; title: string; body: string }[] }
   | { type: "quote"; text: string; attribution?: string; note?: string }
   | { type: "callout"; variant: "plain" | "muted" | "highlight"; title?: string; body: string }
   /** Kaynaklı sayısal göstergeler */
@@ -62,7 +35,7 @@ export interface Topic {
   /** Arama motorları ve paylaşım kartları için açıklama */
   description: string;
   /** Ana sayfadaki konu kartı */
-  card: { icon: LucideIcon; tone: Tone; description: string };
+  card: { description: string };
   sections: Section[];
   sources: { label: string; url: string }[];
   /** Konuyla ilgili alıştırmalar: quiz seti id'si, flashcard kategorisi, senaryolar */
@@ -78,8 +51,6 @@ export const topics: Topic[] = [
     description:
       "Biyolojik cinsiyet ile toplumsal cinsiyet arasındaki fark, kavramın neden ve ne zaman ortaya çıktığı.",
     card: {
-      icon: BookOpen,
-      tone: "purple",
       description: "Kavramın tanımı, tarihi ve neden ortaya çıktığı.",
     },
     sections: [
@@ -92,8 +63,6 @@ export const topics: Topic[] = [
             variant: "accent",
             items: [
               {
-                icon: Dna,
-                tone: "blue",
                 title: "Biyolojik Cinsiyet",
                 body: "Doğumla gelen, biyolojik özelliklerle tanımlanan ve genetik yapıyla belirlenen fiziksel farklılıklardır.",
                 list: [
@@ -103,8 +72,6 @@ export const topics: Topic[] = [
                 ],
               },
               {
-                icon: Users,
-                tone: "purple",
                 title: "Toplumsal Cinsiyet",
                 body: "Toplumun bireylere atadığı roller, davranışlar, faaliyetler ve niteliklerdir. Öğrenilir ve değişebilir.",
                 list: [
@@ -149,17 +116,14 @@ export const topics: Topic[] = [
             items: [
               {
                 label: "1950'ler",
-                tone: "purple",
                 body: "Biyolojik cinsiyet ile toplumsal rollerin birbirinden farklı olduğunu ortaya koyan tıbbi ve psikolojik çalışmalar kavramın doğmasına zemin hazırladı.",
               },
               {
                 label: "1990'lar",
-                tone: "amber",
                 body: "Sosyolojik çalışmalar kavramı “haklarda eşitlik” temeline oturttu ve uluslararası arenada yaygınlık kazandırdı.",
               },
               {
                 label: "1995",
-                tone: "rose",
                 body: "BM Pekin Deklarasyonu ile toplumsal cinsiyet eşitliği kavramı küresel çapta hukuki ve siyasi bir terim olarak kabul gördü. Bugün BM'nin 5. Sürdürülebilir Kalkınma Hedefi'dir.",
               },
             ],
@@ -196,8 +160,6 @@ export const topics: Topic[] = [
     description:
       "1924'ten 1935'e: Tevhid-i Tedrisat, Medeni Kanun, seçme ve seçilme hakkı ve ilk kadın milletvekilleri.",
     card: {
-      icon: History,
-      tone: "amber",
       description: "Atatürk devrimleri ve kadın haklarının tarihsel gelişimi.",
     },
     sections: [
@@ -220,43 +182,36 @@ export const topics: Topic[] = [
             items: [
               {
                 year: "1924",
-                tone: "purple",
                 title: "Tevhid-i Tedrisat",
                 body: "Eğitim tek çatı altında birleştirildi; kız ve erkek çocuklarının aynı müfredatla eğitim almasının yolu açıldı.",
               },
               {
                 year: "1926",
-                tone: "blue",
                 title: "Medeni Kanun",
                 body: "Resmî nikâh ve tek eşlilik esas alındı; kadınlara boşanma, velayet ve mirasta eşit haklar tanındı, evlilik için asgari yaş belirlendi.",
               },
               {
                 year: "1928",
-                tone: "orange",
                 title: "Harf Devrimi",
                 body: "Yeni Türk alfabesine geçildi; ardından açılan Millet Mektepleri kadın ve erkek yetişkinlere okuma yazma öğretmeyi hedefledi.",
               },
               {
                 year: "1930",
-                tone: "amber",
                 title: "Belediye Seçimlerinde Oy Hakkı",
                 body: "Kadınlar belediye seçimlerinde seçme ve seçilme hakkını kazanarak yerel yönetimlerde söz sahibi oldu.",
               },
               {
                 year: "1933",
-                tone: "teal",
                 title: "Köy Yönetimine Katılım",
                 body: "Köy Kanunu'nda yapılan değişiklikle kadınlar muhtar seçme ve ihtiyar heyetine seçilme hakkını elde etti.",
               },
               {
                 year: "1934",
-                tone: "green",
                 title: "Genel Seçimlerde Seçme ve Seçilme Hakkı",
                 body: "5 Aralık 1934'te yapılan anayasa değişikliğiyle kadınlar milletvekili seçme ve seçilme hakkını kazandı; bu, Avrupa'daki birçok ülkeden daha erken bir tarihtir.",
               },
               {
                 year: "1935",
-                tone: "rose",
                 title: "İlk Kadın Milletvekilleri",
                 body: "Şubat 1935 seçimleriyle 17 kadın milletvekili Türkiye Büyük Millet Meclisi'ne girdi; 1936'daki ara seçimle bu sayı 18'e yükseldi.",
               },
@@ -305,8 +260,6 @@ export const topics: Topic[] = [
     description:
       "Ücret farkı, cam tavan, mesleki riskler ve sağlayıcı rolü: kadınların ve erkeklerin iş hayatında karşılaştığı eşitsizlikler, rakamlarla.",
     card: {
-      icon: Briefcase,
-      tone: "blue",
       description: "Kadın ve erkeklerin iş hayatında yaşadığı eşitsizlikler.",
     },
     sections: [
@@ -345,20 +298,14 @@ export const topics: Topic[] = [
             columns: 3,
             items: [
               {
-                icon: TrendingDown,
-                tone: "rose",
                 title: "Ücret Farkı",
                 body: "Kadınlar ortalamada erkeklerden daha düşük ücret alır. Fark; aynı işe farklı ücret ödenmesinden, kadınların düşük ücretli sektörlerde yoğunlaşmasından ve bakım yükü nedeniyle kariyere ara verilmesinden kaynaklanır.",
               },
               {
-                icon: BarChart2,
-                tone: "amber",
                 title: "Yönetim ve Cam Tavan",
                 body: "Liderlik pozisyonlarında ve yönetim kurullarında kadınların temsil oranı oldukça düşüktür. Kariyer basamaklarında yükselmeyi engelleyen görünmez cam tavanlar mevcuttur.",
               },
               {
-                icon: ShieldAlert,
-                tone: "blue",
                 title: "Ayrımcılık ve Taciz",
                 body: "İş yeri ortamlarında cinsel taciz, ayrımcılık ve özellikle hamilelik ile annelik süreçlerinde karşılaşılan kariyer kısıtlamaları ciddi engellerdir.",
               },
@@ -382,20 +329,14 @@ export const topics: Topic[] = [
             columns: 3,
             items: [
               {
-                icon: HardHat,
-                tone: "orange",
                 title: "Mesleki Riskler",
                 body: "İnşaat, madencilik ve taşımacılık gibi riskli sektörlerde çalışanların çoğu erkektir; bu nedenle ölümlü iş kazalarında hayatını kaybedenlerin büyük çoğunluğunu erkekler oluşturur.",
               },
               {
-                icon: HeartCrack,
-                tone: "rose",
                 title: "Duygusal Yük",
                 body: "Kalıplaşmış “güçlü erkek” imajı, erkek çalışanların stres ve ruh sağlığı sorunlarını dile getirmesini ve destek aramasını zorlaştırabilir.",
               },
               {
-                icon: Wallet,
-                tone: "blue",
                 title: "Sağlayıcı Rolü",
                 body: "Ailenin geçimini tek başına sağlama beklentisi, erkeklerin kariyer tercihlerini, çalışma saatlerini ve bakım sorumluluklarına ayırabildiği zamanı kısıtlayabilir.",
               },
@@ -457,8 +398,6 @@ export const topics: Topic[] = [
     description:
       "Kadınlara ve erkeklere yönelik kalıp yargılar ve bunların günlük hayattaki yansımaları.",
     card: {
-      icon: Home,
-      tone: "green",
       description: "Toplumsal beklentiler, kalıp yargılar ve günlük örnekler.",
     },
     sections: [
@@ -473,7 +412,6 @@ export const topics: Topic[] = [
             variant: "accent",
             items: [
               {
-                tone: "rose",
                 title: "Kadınlar için Kalıplar",
                 list: [
                   "Duygusal ve hassas olmak",
@@ -484,7 +422,6 @@ export const topics: Topic[] = [
                 ],
               },
               {
-                tone: "blue",
                 title: "Erkekler için Kalıplar",
                 list: [
                   "Güçlü ve baskın olmak",
@@ -514,26 +451,18 @@ export const topics: Topic[] = [
             variant: "inline",
             items: [
               {
-                icon: GraduationCap,
-                tone: "purple",
                 title: "Kız Çocuklarının Meslek Seçimlerinde Yönlendirilmesi",
                 body: "Kız çocuklarına “bu meslek senin için uygun değil” denilmesi, öğretmenlik ve sağlık gibi alanlara yönlendirilmesi. Mühendislik, teknoloji ve bilim alanlarının “erkeklere özgü” gibi algılanması.",
               },
               {
-                icon: HeartHandshake,
-                tone: "rose",
                 title: "Erkeklerin Duygularını İfade Etmesinin Zayıflık Sayılması",
                 body: "“Erkek ağlamaz”, “erkek güçlü olur” gibi ifadelerle duygusal ifadenin bastırılması. Bu durum, erkeklerin duygusal sağlık sorunları yaşamasına ve yardım almamasına neden olur.",
               },
               {
-                icon: Home,
-                tone: "amber",
                 title: "Ev İçi İşlerde Rollerin Cinsiyete Dayalı Dağıtımı",
                 body: "Ev işleri ve çocuk bakımı gibi sorumlulukların doğal olarak kadınlara atfedilmesi. Erkeklerin bu alanlardaki katılımının istisnai görülmesi ve takdir edilmesi.",
               },
               {
-                icon: MessageSquare,
-                tone: "blue",
                 title: "Toplumsal Hayatta Farklı Davranış Beklentileri",
                 body: "Kadınların “nazik, sade, uyumlu” olmaları beklenirken, erkeklerin “kararlı, lider, baskın” olmaları beklenir. Bu beklentiler, bireylerin kendilerini doğal şekilde ifade etmelerini zorlaştırır.",
               },
@@ -562,8 +491,6 @@ export const topics: Topic[] = [
     description:
       "Eğitim, farkındalık, çalışma koşulları ve politikalar: daha eşit bir toplum için bireysel ve kurumsal adımlar.",
     card: {
-      icon: Lightbulb,
-      tone: "rose",
       description: "Bireysel, kurumsal ve toplumsal düzeyde neler yapılabilir?",
     },
     sections: [
@@ -575,8 +502,6 @@ export const topics: Topic[] = [
             columns: 2,
             items: [
               {
-                icon: GraduationCap,
-                tone: "purple",
                 title: "Eğitimde Eşit Fırsatlar",
                 list: [
                   "Erkek ve kadın öğrencilerin her alanda eşit şekilde desteklenmesi",
@@ -586,8 +511,6 @@ export const topics: Topic[] = [
                 ],
               },
               {
-                icon: Megaphone,
-                tone: "amber",
                 title: "Toplumsal Farkındalık",
                 list: [
                   "Kampanyalar, eğitim programları ve medya aracılığıyla farkındalık artırılması",
@@ -597,8 +520,6 @@ export const topics: Topic[] = [
                 ],
               },
               {
-                icon: Briefcase,
-                tone: "blue",
                 title: "Eşit Çalışma Koşulları",
                 list: [
                   "Ücret eşitliği politikaları",
@@ -608,8 +529,6 @@ export const topics: Topic[] = [
                 ],
               },
               {
-                icon: Scale,
-                tone: "rose",
                 title: "Ayrımcılığa Karşı Politikalar",
                 list: [
                   "Yasal düzenlemeler ve kurumsal politikalar",
@@ -632,20 +551,14 @@ export const topics: Topic[] = [
             columns: 3,
             items: [
               {
-                icon: Users,
-                tone: "green",
                 title: "Herkes Kazanır",
                 body: "Eşitlik, kadınların, erkeklerin ve diğer cinsiyet kimliklerine sahip bireylerin tam potansiyellerini kullanabilmelerini sağlar; bu da toplumun genel refahını artırır.",
               },
               {
-                icon: TrendingUp,
-                tone: "blue",
                 title: "Sistematik Değişim",
                 body: "Bireysel tutumların değişmesi önemli, ancak kurumsal ve yasal değişiklikler de şarttır. Hem alttan üste hem de üstten alta bir dönüşüm süreci gereklidir.",
               },
               {
-                icon: Globe,
-                tone: "rose",
                 title: "Küresel Bir Hedef",
                 body: "Toplumsal cinsiyet eşitliği, Birleşmiş Milletler'in 5. Sürdürülebilir Kalkınma Hedefi'dir. Bu, evrensel bir sorumluluk ve hedeftir.",
               },

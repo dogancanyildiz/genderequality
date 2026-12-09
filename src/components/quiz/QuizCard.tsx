@@ -30,31 +30,21 @@ export function QuizCard({ question, options, selected, onAnswer }: QuizCardProp
   const answered = selected !== null;
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-2xl border border-violet-100 dark:border-violet-900 bg-linear-to-br from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/30 p-6">
-        <p className="text-sm font-medium text-violet-700 dark:text-violet-400 mb-2 uppercase tracking-wider">
-          {isTrueFalse ? "Doğru mu, yanlış mı?" : "Soru"}
-        </p>
-        <h2 className="text-lg font-medium leading-relaxed text-foreground">
-          {question.prompt}
-        </h2>
+    <div className="space-y-6">
+      <div className="space-y-3">
+        <p className="kicker">{isTrueFalse ? "Doğru mu, yanlış mı?" : "Soru"}</p>
+        <h2 className="text-2xl leading-snug sm:text-3xl">{question.prompt}</h2>
       </div>
 
       <div
         role="group"
         aria-label="Seçenekler"
-        className={cn(isTrueFalse ? "grid grid-cols-2 gap-3" : "space-y-2.5")}
+        className={cn(isTrueFalse ? "grid grid-cols-2 gap-3" : "border-t border-border")}
       >
         {options.map((opt, idx) => {
           const isCorrect = opt.value === question.correct;
           const isSelected = opt.value === selected;
-          const state = !answered
-            ? "idle"
-            : isCorrect
-              ? "correct"
-              : isSelected
-                ? "wrong"
-                : "dimmed";
+          const state = !answered ? "idle" : isCorrect ? "correct" : isSelected ? "wrong" : "dimmed";
 
           return (
             <button
@@ -64,25 +54,25 @@ export function QuizCard({ question, options, selected, onAnswer }: QuizCardProp
               disabled={answered}
               data-state={state}
               className={cn(
-                "w-full flex items-center gap-3 rounded-xl border-2 p-3.5 text-left transition-colors duration-200",
-                isTrueFalse && "justify-center p-4 text-base font-semibold",
+                "flex w-full items-center gap-4 text-left transition-colors",
+                isTrueFalse
+                  ? "justify-center border border-foreground/40 px-4 py-4 font-medium"
+                  : "border-b border-border px-2 py-4",
                 state === "idle" &&
-                  "border-border hover:border-violet-300 hover:bg-violet-50 dark:hover:border-violet-700 dark:hover:bg-violet-950/30",
-                state === "correct" &&
-                  "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200",
-                state === "wrong" &&
-                  "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200",
-                state === "dimmed" && "border-border opacity-50"
+                  (isTrueFalse
+                    ? "hover:border-foreground hover:bg-foreground hover:text-background"
+                    : "hover:bg-card"),
+                state === "correct" && "border-positive bg-positive-soft text-positive",
+                state === "wrong" && "border-negative bg-negative-soft text-negative",
+                state === "dimmed" && "opacity-45"
               )}
             >
               {!isTrueFalse && (
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
+                <span aria-hidden className="w-5 shrink-0 font-serif text-lg italic text-muted-foreground">
                   {optionLetters[idx]}
                 </span>
               )}
-              <span className={cn(!isTrueFalse && "flex-1 text-sm leading-snug")}>
-                {opt.label}
-              </span>
+              <span className={cn(!isTrueFalse && "flex-1 leading-snug")}>{opt.label}</span>
               {state === "correct" && (
                 <>
                   <Check className="h-5 w-5 shrink-0" aria-hidden />

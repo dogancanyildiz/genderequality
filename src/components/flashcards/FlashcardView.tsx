@@ -93,19 +93,19 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
 
   return (
     <div className="space-y-6">
-      {/* Kategori filtreleri */}
       {categories.length > 1 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Kategori">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => selectCategory(cat)}
               aria-pressed={category === cat}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
+                "border-b py-1 text-sm transition-colors",
                 category === cat
-                  ? "bg-primary text-primary-foreground shadow-xs shadow-primary/30"
-                  : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  ? "border-brand font-medium text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {cat === "all" ? "Tümü" : cat}
@@ -114,24 +114,16 @@ export function FlashcardView({ flashcards }: FlashcardViewProps) {
         </div>
       )}
 
-      {/* Kart bilgisi */}
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <span>{currentCard.category}</span>
         {currentCard.difficulty && (
           <>
-            <span>Zorluk:</span>
-            <span className={cn(
-              "rounded-full px-2.5 py-0.5 font-medium",
-              currentCard.difficulty === "kolay" && "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-400",
-              currentCard.difficulty === "orta" && "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-400",
-              currentCard.difficulty === "zor" && "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-400",
-            )}>
-              {currentCard.difficulty}
-            </span>
+            <span aria-hidden>·</span>
+            <span>Zorluk: {currentCard.difficulty}</span>
           </>
         )}
-        <span>{currentCard.category}</span>
         {seenIds.includes(currentCard.id) && (
-          <span className="ml-auto flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+          <span className="ml-auto flex items-center gap-1 font-medium text-positive">
             <Check className="h-3.5 w-3.5" aria-hidden /> Görüldü
           </span>
         )}
